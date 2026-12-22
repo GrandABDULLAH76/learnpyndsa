@@ -37,6 +37,7 @@ print(nums[0])
 Negate values.
 
 ```python
+import heapq
 h = []
 for x in [5, 1, 8]:
     heapq.heappush(h, -x)
@@ -48,6 +49,7 @@ print(-heapq.heappop(h))
 Tuples compare element by element, so `(priority, item)` works.
 
 ```python
+import heapq
 tasks = []
 heapq.heappush(tasks, (2, "write"))
 heapq.heappush(tasks, (1, "plan"))
@@ -61,6 +63,7 @@ while tasks:
 Keeping a min-heap of size k and evicting the smallest leaves the k largest in O(n log k).
 
 ```python
+import heapq
 def kth_largest(nums, k):
     heap = []
     for x in nums:
@@ -76,6 +79,7 @@ print(heapq.nlargest(3, [3, 2, 1, 5, 6, 4]))
 ## Merge k sorted lists
 
 ```python
+import heapq
 def merge_k(lists):
     heap = [(l[0], i, 0) for i, l in enumerate(lists) if l]
     heapq.heapify(heap)
@@ -95,6 +99,7 @@ print(merge_k([[1, 4, 7], [2, 5], [3, 6, 8]]))
 A max-heap for the lower half and a min-heap for the upper half keep the median at the tops.
 
 ```python
+import heapq
 class Median:
     def __init__(self):
         self.lo, self.hi = [], []     # lo is a max-heap (negated)

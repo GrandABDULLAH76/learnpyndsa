@@ -74,6 +74,50 @@ Inserting sorted data into a plain BST creates a linked list. **Self-balancing**
 Checking only each node's immediate children is wrong. Pass down valid bounds:
 
 ```python
+# setup from earlier examples
+class Node:
+    def __init__(self, val):
+        self.val, self.left, self.right = val, None, None
+class BST:
+    def __init__(self):
+        self.root = None
+
+    def insert(self, val):
+        if not self.root:
+            self.root = Node(val)
+            return
+        cur = self.root
+        while True:
+            if val < cur.val:
+                if cur.left is None:
+                    cur.left = Node(val)
+                    return
+                cur = cur.left
+            else:
+                if cur.right is None:
+                    cur.right = Node(val)
+                    return
+                cur = cur.right
+
+    def contains(self, val):
+        cur = self.root
+        while cur:
+            if val == cur.val:
+                return True
+            cur = cur.left if val < cur.val else cur.right
+        return False
+
+    def inorder(self):
+        out = []
+        def walk(n):
+            if n:
+                walk(n.left); out.append(n.val); walk(n.right)
+        walk(self.root)
+        return out
+t = BST()
+for v in [8, 3, 10, 1, 6, 14, 4]:
+    t.insert(v)
+
 def is_valid(node, lo=float("-inf"), hi=float("inf")):
     if not node:
         return True
@@ -91,6 +135,47 @@ print(is_valid(t.root))
 Walk down: if both values are smaller go left, if both larger go right, otherwise this is the split point.
 
 ```python
+# setup from earlier examples
+class Node:
+    def __init__(self, val):
+        self.val, self.left, self.right = val, None, None
+class BST:
+    def __init__(self):
+        self.root = None
+
+    def insert(self, val):
+        if not self.root:
+            self.root = Node(val)
+            return
+        cur = self.root
+        while True:
+            if val < cur.val:
+                if cur.left is None:
+                    cur.left = Node(val)
+                    return
+                cur = cur.left
+            else:
+                if cur.right is None:
+                    cur.right = Node(val)
+                    return
+                cur = cur.right
+
+    def contains(self, val):
+        cur = self.root
+        while cur:
+            if val == cur.val:
+                return True
+            cur = cur.left if val < cur.val else cur.right
+        return False
+
+    def inorder(self):
+        out = []
+        def walk(n):
+            if n:
+                walk(n.left); out.append(n.val); walk(n.right)
+        walk(self.root)
+        return out
+
 def lca(root, p, q):
     while root:
         if p < root.val and q < root.val:
@@ -111,6 +196,50 @@ print(lca(t2.root, 2, 8), lca(t2.root, 3, 5))
 Run inorder and stop at the k-th value, or use sorted order directly:
 
 ```python
+# setup from earlier examples
+class Node:
+    def __init__(self, val):
+        self.val, self.left, self.right = val, None, None
+class BST:
+    def __init__(self):
+        self.root = None
+
+    def insert(self, val):
+        if not self.root:
+            self.root = Node(val)
+            return
+        cur = self.root
+        while True:
+            if val < cur.val:
+                if cur.left is None:
+                    cur.left = Node(val)
+                    return
+                cur = cur.left
+            else:
+                if cur.right is None:
+                    cur.right = Node(val)
+                    return
+                cur = cur.right
+
+    def contains(self, val):
+        cur = self.root
+        while cur:
+            if val == cur.val:
+                return True
+            cur = cur.left if val < cur.val else cur.right
+        return False
+
+    def inorder(self):
+        out = []
+        def walk(n):
+            if n:
+                walk(n.left); out.append(n.val); walk(n.right)
+        walk(self.root)
+        return out
+t2 = BST()
+for v in [6, 2, 8, 0, 4, 7, 9, 3, 5]:
+    t2.insert(v)
+
 print(t2.inorder()[3 - 1])
 ```
 

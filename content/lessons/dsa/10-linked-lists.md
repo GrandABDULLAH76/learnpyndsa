@@ -44,6 +44,24 @@ print(to_list(head))
 Re-point each `next` backwards while walking forwards, holding three references.
 
 ```python
+# setup from earlier examples
+class Node:
+    def __init__(self, val, next=None):
+        self.val = val
+        self.next = next
+def build(values):
+    head = None
+    for v in reversed(values):
+        head = Node(v, head)
+    return head
+def to_list(head):
+    out = []
+    while head:
+        out.append(head.val)
+        head = head.next
+    return out
+head = build([1, 2, 3])
+
 def reverse(head):
     prev = None
     while head:
@@ -61,6 +79,23 @@ print(to_list(reverse(build([1, 2, 3, 4]))))
 A dummy node removes special cases when the head might change.
 
 ```python
+# setup from earlier examples
+class Node:
+    def __init__(self, val, next=None):
+        self.val = val
+        self.next = next
+def build(values):
+    head = None
+    for v in reversed(values):
+        head = Node(v, head)
+    return head
+def to_list(head):
+    out = []
+    while head:
+        out.append(head.val)
+        head = head.next
+    return out
+
 def merge(a, b):
     dummy = tail = Node(0)
     while a and b:
@@ -78,6 +113,18 @@ print(to_list(merge(build([1, 3, 5]), build([2, 4, 6]))))
 ## Middle and cycle detection
 
 ```python
+# setup from earlier examples
+class Node:
+    def __init__(self, val, next=None):
+        self.val = val
+        self.next = next
+def build(values):
+    head = None
+    for v in reversed(values):
+        head = Node(v, head)
+    return head
+head = build([1, 2, 3])
+
 def middle(head):
     slow = fast = head
     while fast and fast.next:
@@ -104,6 +151,24 @@ print(has_cycle(h))
 Use two pointers n apart: when the front reaches the end, the back is at the target.
 
 ```python
+# setup from earlier examples
+class Node:
+    def __init__(self, val, next=None):
+        self.val = val
+        self.next = next
+def build(values):
+    head = None
+    for v in reversed(values):
+        head = Node(v, head)
+    return head
+def to_list(head):
+    out = []
+    while head:
+        out.append(head.val)
+        head = head.next
+    return out
+head = build([1, 2, 3])
+
 def remove_nth_from_end(head, n):
     dummy = Node(0, head)
     fast = slow = dummy

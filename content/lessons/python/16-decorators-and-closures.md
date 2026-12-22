@@ -64,6 +64,7 @@ print(slow_sum(1_000_000))
 ## Decorators with arguments
 
 ```python
+from functools import wraps
 def repeat(times):
     def decorator(fn):
         @wraps(fn)

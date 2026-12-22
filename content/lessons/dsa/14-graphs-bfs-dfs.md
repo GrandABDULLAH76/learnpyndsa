@@ -29,6 +29,10 @@ print(dict(graph))
 Explores layer by layer using a queue, so it finds **shortest paths in unweighted graphs**.
 
 ```python
+# setup from earlier examples
+from collections import defaultdict
+graph = defaultdict(list)
+
 from collections import deque
 
 def bfs(graph, start):
@@ -50,6 +54,10 @@ print(bfs(graph, 0))
 Goes as deep as possible, then backtracks. Use recursion or an explicit stack.
 
 ```python
+# setup from earlier examples
+from collections import defaultdict
+graph = defaultdict(list)
+
 def dfs(graph, start):
     seen, order = set(), []
     def visit(n):
@@ -96,6 +104,7 @@ print(num_islands([list("11000"), list("11000"), list("00100"), list("00011")]))
 ## Connected components and cycles
 
 ```python
+from collections import defaultdict
 def components(n, edges):
     g = defaultdict(list)
     for a, b in edges:

@@ -27,6 +27,12 @@ Vocabulary: root, leaf, parent, child, depth (distance from root), height (dista
 ## Depth-first traversals
 
 ```python
+# setup from earlier examples
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+root = TreeNode(1, TreeNode(2, TreeNode(4), TreeNode(5)), TreeNode(3))
+
 def preorder(n):   # root, left, right
     return [n.val] + preorder(n.left) + preorder(n.right) if n else []
 
@@ -44,6 +50,12 @@ print(preorder(root), inorder(root), postorder(root))
 Use a queue and process one level at a time.
 
 ```python
+# setup from earlier examples
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+root = TreeNode(1, TreeNode(2, TreeNode(4), TreeNode(5)), TreeNode(3))
+
 from collections import deque
 
 def level_order(root):
@@ -70,6 +82,14 @@ print(level_order(root))
 Most tree problems follow one pattern: *answer for the node = combine(answer for left, answer for right)*.
 
 ```python
+# setup from earlier examples
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+root = TreeNode(1, TreeNode(2, TreeNode(4), TreeNode(5)), TreeNode(3))
+def inorder(n):    # left, root, right
+    return inorder(n.left) + [n.val] + inorder(n.right) if n else []
+
 def height(n):
     return 0 if not n else 1 + max(height(n.left), height(n.right))
 
@@ -94,6 +114,11 @@ print(height(root), count(root), inorder(invert(root)))
 ## Path sums with a helper
 
 ```python
+# setup from earlier examples
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
 def has_path_sum(n, target):
     if not n:
         return False
