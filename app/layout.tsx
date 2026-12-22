@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: '%s | Forge',
   },
   description:
-    'A free learning path for Python and Data Structures & Algorithms with interactive lessons, an in-browser code runner, 60+ practice problems, projects and a roadmap. No signup.',
+    'A free learning path for Python and Data Structures & Algorithms with interactive lessons, an in-browser code runner, practice problems, projects and a roadmap. No signup.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -36,8 +36,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="min-h-dvh antialiased">
+        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}" }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
