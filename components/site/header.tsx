@@ -10,6 +10,7 @@ import { ThemeToggle } from './theme-toggle'
 const NAV = [
   { href: '/learn/python', label: 'Python' },
   { href: '/learn/dsa', label: 'DSA' },
+  { href: '/cpp', label: 'C++' },
   { href: '/practice', label: 'Practice' },
   { href: '/projects', label: 'Projects' },
   { href: '/playground', label: 'Playground' },
