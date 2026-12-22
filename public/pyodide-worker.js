@@ -2,7 +2,7 @@
 importScripts('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js')
 
 const HARNESS = `
-import sys, traceback, builtins, json, copy
+import sys, traceback, builtins, json, copy, ast, inspect
 
 _MAX_OUT = 20000
 
@@ -22,11 +22,14 @@ def _set_stdin(text):
             raise EOFError("input() ran out of lines. Add values in the stdin box below the editor.")
     builtins.input = _input
 
-def _run(code, stdin):
+async def _run(code, stdin):
     _set_stdin(stdin)
     ns = {"__name__": "__main__"}
     try:
-        exec(compile(code, "main.py", "exec"), ns)
+        compiled = compile(code, "main.py", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+        result = eval(compiled, ns)
+        if inspect.iscoroutine(result):
+            await result
         return ""
     except BaseException:
         return _fmt_exc()
@@ -109,7 +112,7 @@ self.onmessage = async (event) => {
   try {
     if (msg.type === 'run') {
       const run = pyodide.globals.get('_run')
-      const error = run(msg.code, msg.stdin || '')
+      const error = await run(msg.code, msg.stdin || '')
       run.destroy()
       self.postMessage({ type: 'result', id: msg.id, stdout: chunks.join('\n'), error })
     } else if (msg.type === 'test') {
