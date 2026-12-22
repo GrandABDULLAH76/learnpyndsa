@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { ThemeToggle } from './theme-toggle'
 
 const NAV = [
   { href: '/learn/python', label: 'Python' },
@@ -53,6 +54,7 @@ export function Header() {
             )
           })}
         </nav>
+        <ThemeToggle />
         <div className="flex items-center gap-2">
           <Link
             href="/progress"
