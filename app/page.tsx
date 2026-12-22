@@ -29,66 +29,77 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-        <div>
-          <p className="font-mono text-sm text-muted-foreground">100% free · no signup · runs in your browser</p>
-          <h1 className="mt-4 text-5xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-6xl">
-            Learn Python and DSA by writing code, not watching it.
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-            {python + dsa} lessons, {problems} practice problems and {projects} projects that take you from your first print() to confident algorithmic problem solving.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/learn/python"
-              className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 font-medium text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              Start with Python <ArrowRight className="size-4" />
-            </Link>
-            <Link href="/learn/dsa" className="inline-flex h-11 items-center gap-2 rounded-lg border border-border px-5 font-medium hover:bg-muted">
-              Jump to DSA
-            </Link>
+      <section className="relative overflow-hidden border-b border-border">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-32 size-[30rem] rounded-full bg-python/25 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-24 size-[30rem] rounded-full bg-dsa/25 blur-3xl" />
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+          <div className="min-w-0">
+            <p className="inline-block rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium">✨ Free · No signup · Runs in your browser</p>
+            <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-6xl">
+              Learn <span className="text-python">Python</span> and <span className="text-dsa">DSA</span> by writing code.
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
+              Read a short lesson, run the code, solve a problem and watch your progress grow.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/learn/python" className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 font-semibold text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
+                Start learning <ArrowRight className="size-4" />
+              </Link>
+              <Link href="/playground" className="inline-flex h-12 items-center gap-2 rounded-xl border border-border bg-card px-6 font-semibold transition hover:-translate-y-0.5">
+                <Code2 className="size-4" /> Try the editor
+              </Link>
+            </div>
+            <dl className="mt-10 flex flex-wrap gap-8">
+              {[[python + dsa, 'Lessons'], [problems, 'Problems'], [projects, 'Projects']].map(([n, label]) => (
+                <div key={label} className="flex flex-col-reverse">
+                  <dt className="text-sm text-muted-foreground">{label}</dt>
+                  <dd className="text-3xl font-bold tabular-nums">{n}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="min-w-0 rounded-2xl border border-border bg-card p-3 shadow-2xl lg:rotate-1">
+            <div className="mb-3 flex gap-1.5" aria-hidden="true">
+              <span className="size-3 rounded-full bg-destructive" />
+              <span className="size-3 rounded-full bg-dsa" />
+              <span className="size-3 rounded-full bg-success" />
+            </div>
+            <StaticCode code={DEMO} language="python" />
           </div>
         </div>
-        <div>
-          <StaticCode code={DEMO} language="python" />
-          <p className="mt-3 text-sm text-muted-foreground">A taste of what you will write: the hash map pattern behind dozens of interview problems.</p>
-        </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6" aria-labelledby="tracks-heading">
-        <h2 id="tracks-heading" className="sr-only">
-          Learning tracks
-        </h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          <Link href="/learn/python" className="group rounded-2xl border border-border bg-card p-6 transition-colors hover:bg-muted sm:p-8">
-            <p className="font-mono text-sm text-python">{python} lessons</p>
-            <h3 className="mt-2 text-2xl font-semibold tracking-tight">Python</h3>
-            <p className="mt-2 text-muted-foreground">Syntax, functions, OOP, files, generators, decorators, typing and testing.</p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium">
-              Open the course <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <h2 className="text-3xl font-bold tracking-tight">Choose your path</h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <Link href="/learn/python" className="group relative overflow-hidden rounded-3xl border border-border bg-python/10 p-8 transition hover:-translate-y-1 hover:shadow-xl">
+            <span className="rounded-full bg-python px-3 py-1 text-xs font-semibold text-white">{python} lessons</span>
+            <h3 className="mt-4 text-2xl font-bold tracking-tight">Python</h3>
+            <p className="mt-2 text-muted-foreground">From your first line to classes, decorators and testing.</p>
+            <span className="mt-6 inline-flex items-center gap-1.5 font-semibold text-python">
+              Start learning <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </span>
           </Link>
-          <Link href="/learn/dsa" className="group rounded-2xl border border-border bg-card p-6 transition-colors hover:bg-muted sm:p-8">
-            <p className="font-mono text-sm text-dsa">{dsa} lessons</p>
-            <h3 className="mt-2 text-2xl font-semibold tracking-tight">Data Structures & Algorithms</h3>
-            <p className="mt-2 text-muted-foreground">Big-O, arrays, hashing, trees, graphs, heaps, recursion and dynamic programming.</p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium">
-              Open the course <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          <Link href="/learn/dsa" className="group relative overflow-hidden rounded-3xl border border-border bg-dsa/10 p-8 transition hover:-translate-y-1 hover:shadow-xl">
+            <span className="rounded-full bg-dsa px-3 py-1 text-xs font-semibold text-white">{dsa} lessons</span>
+            <h3 className="mt-4 text-2xl font-bold tracking-tight">Data Structures &amp; Algorithms</h3>
+            <p className="mt-2 text-muted-foreground">Arrays, hashing, trees, graphs and dynamic programming.</p>
+            <span className="mt-6 inline-flex items-center gap-1.5 font-semibold text-dsa">
+              Start learning <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </span>
           </Link>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="features-heading">
-        <h2 id="features-heading" className="max-w-xl text-3xl font-semibold tracking-tight text-balance">
-          Everything you need to go from beginner to expert
-        </h2>
-        <ul className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <h2 className="text-3xl font-bold tracking-tight">Everything you need</h2>
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
-            <li key={f.title}>
-              <f.icon className="size-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-3 font-semibold">{f.title}</h3>
+            <li key={f.title} className="rounded-2xl border border-border bg-card p-6">
+              <span className="inline-flex rounded-xl bg-python/15 p-3 text-python">
+                <f.icon className="size-6" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 font-semibold">{f.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
             </li>
           ))}

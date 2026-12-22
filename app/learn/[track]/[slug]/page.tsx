@@ -1,3 +1,5 @@
+import { LanguageSwitch } from '@/components/cpp/language-switch'
+import { CPP_EXAMPLES } from '@/lib/cpp-examples'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -66,7 +68,13 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
           </p>
         </header>
 
-        <Markdown>{lesson.content}</Markdown>
+        {track === 'dsa' && CPP_EXAMPLES[slug] ? (
+          <LanguageSwitch key={slug} code={CPP_EXAMPLES[slug]}>
+            <Markdown>{lesson.content}</Markdown>
+          </LanguageSwitch>
+        ) : (
+          <Markdown>{lesson.content}</Markdown>
+        )}
 
         <div className="mt-12 space-y-8">
           <Quiz questions={lesson.quiz} />

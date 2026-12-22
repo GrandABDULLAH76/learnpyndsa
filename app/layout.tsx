@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/site/reveal'
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        <Reveal />
       </body>
     </html>
   )

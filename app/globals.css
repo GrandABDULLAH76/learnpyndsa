@@ -249,14 +249,6 @@ main h1 {
   main button:active {
     scale: 0.97;
   }
-  @supports (animation-timeline: view()) {
-    main section,
-    main ul.grid > li {
-      animation: rise linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-  }
 }
 
 @keyframes rise {

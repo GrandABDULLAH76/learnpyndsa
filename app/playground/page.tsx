@@ -1,3 +1,4 @@
+import { LanguageSwitch } from '@/components/cpp/language-switch'
 import type { Metadata } from 'next'
 import { Playground } from '@/components/playground/playground'
 
@@ -11,10 +12,10 @@ export default function PlaygroundPage() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
       <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Playground</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty">
-        A blank Python editor for experiments. Real CPython runs in your browser, so nothing you write ever leaves your device.
+        Experiment in Python or C++. Python runs in your browser. C++ runs on an online compiler.
       </p>
       <div className="mt-8">
-        <Playground />
+        <LanguageSwitch><Playground /></LanguageSwitch>
       </div>
     </div>
   )
