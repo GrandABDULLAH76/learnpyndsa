@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getLessons, getProblems, groupByModule } from '@/lib/content'
-import { LEVEL_LABEL, LEVELS } from '@/lib/types'
+import { getLessons, groupByModule } from '@/lib/content'
 
 export const metadata: Metadata = {
   title: 'Roadmap',
@@ -34,7 +33,6 @@ const STAGES = [
 
 export default function RoadmapPage() {
   const lessons = getLessons()
-  const problems = getProblems()
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
@@ -43,58 +41,64 @@ export default function RoadmapPage() {
         Learn Python first, then add DSA once loops, functions and lists feel natural. From stage 2 onward, alternate the two tracks.
       </p>
 
-      <ol className="mt-12 space-y-12">
-        {STAGES.map((stage) => {
-          const level = LEVELS.find((l) => l === stage.level)!
-          const stageLessons = lessons.filter((l) => l.level === level)
-          const stageProblems = problems.filter((p) => p.level === level)
-          return (
-            <li key={stage.level} className="relative border-l-2 border-border pl-6 sm:pl-8">
-              <span className="absolute -left-[7px] top-1.5 size-3 rounded-full bg-primary" aria-hidden="true" />
-              <p className="font-mono text-sm text-muted-foreground">
-                {LEVEL_LABEL[level]} · {stageLessons.length} lessons · {stageProblems.length} problems
-              </p>
-              <h2 className="mt-1 text-2xl font-semibold tracking-tight">{stage.title}</h2>
-              <p className="mt-2 text-muted-foreground">
-                {stage.goal} {stage.pace}
-              </p>
+      <p className="mt-10 text-sm text-muted-foreground">Scroll sideways to follow the path from start to finish.</p>
+      <div className="mt-3 overflow-x-auto rounded-2xl border border-border bg-card" tabIndex={0} role="region" aria-label="Learning timeline">
+        <ol className="flex w-max py-6 pl-4 pr-32">
+          {STAGES.flatMap((stage, s) =>
+            groupByModule(lessons.filter((l) => l.level === stage.level)).map((g, i) => ({ ...g, s, first: i === 0 })),
+          ).map((node, i) => {
+            const up = i % 2 === 0
+            const track = node.lessons[0].track
+            const card = (
+              <Link
+                href={`/learn/${track}/${node.lessons[0].slug}`}
+                className="block w-60 shrink-0 rounded-xl border border-border bg-background p-4 transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <span className={`text-xs font-semibold ${track === 'python' ? 'text-python' : 'text-dsa'}`}>
+                  Step {i + 1} · {track === 'python' ? 'Python' : 'DSA'}
+                </span>
+                <span className="mt-1 block font-semibold leading-snug">{node.module}</span>
+                <span className="mt-1 block text-sm text-muted-foreground">{node.lessons.length} lessons</span>
+              </Link>
+            )
+            const stem = <span className={`h-8 w-0.5 ${track === 'python' ? 'bg-python' : 'bg-dsa'}`} aria-hidden="true" />
+            return (
+              <li key={`${track}-${node.level}-${node.module}`} className="flex w-32 flex-col">
+                <div className="flex h-40 w-32 flex-col justify-end">
+                  {up && (<>{card}<span className="ml-16">{stem}</span></>)}
+                </div>
+                <div className="relative h-10">
+                  <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 bg-border" />
+                  <span className={`absolute left-16 top-1/2 size-4 -translate-y-1/2 rounded-full border-4 border-card ${track === 'python' ? 'bg-python' : 'bg-dsa'}`} />
+                  {node.first && (
+                    <span className="absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground">
+                      Stage {node.s + 1}
+                    </span>
+                  )}
+                </div>
+                <div className="flex h-40 w-32 flex-col">
+                  {!up && (<><span className="ml-16">{stem}</span>{card}</>)}
+                </div>
+              </li>
+            )
+          })}
+          <li className="flex items-center pt-0 font-semibold">🏁 Finish</li>
+        </ol>
+      </div>
 
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                {(['python', 'dsa'] as const).map((track) => {
-                  const groups = groupByModule(stageLessons.filter((l) => l.track === track))
-                  if (groups.length === 0) return null
-                  return (
-                    <div key={track} className="rounded-xl border border-border bg-card p-4">
-                      <h3 className={`text-sm font-semibold ${track === 'python' ? 'text-python' : 'text-dsa'}`}>
-                        {track === 'python' ? 'Python' : 'Data Structures & Algorithms'}
-                      </h3>
-                      <ul className="mt-2 space-y-1.5 text-sm">
-                        {groups.map((g) => (
-                          <li key={g.module}>
-                            <Link href={`/learn/${track}/${g.lessons[0].slug}`} className="hover:underline">
-                              {g.module}
-                            </Link>
-                            <span className="text-muted-foreground"> ({g.lessons.length})</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )
-                })}
-              </div>
-
-              <div className="mt-5">
-                <h3 className="text-sm font-semibold">You are ready to move on when you can</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-                  {stage.checks.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          )
-        })}
-      </ol>
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        {STAGES.map((stage) => (
+          <div key={stage.level} className="rounded-xl border border-border bg-card p-4">
+            <h2 className="font-semibold">{stage.title}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{stage.goal} {stage.pace}</p>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
+              {stage.checks.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
 
       <section className="mt-16 rounded-2xl border border-border bg-card p-6 sm:p-8">
         <h2 className="text-xl font-semibold tracking-tight">How to study so it sticks</h2>
