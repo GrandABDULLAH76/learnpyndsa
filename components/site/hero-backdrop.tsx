@@ -26,19 +26,15 @@ const SCENES = [
     ))}
     <path d="M160 310V260M640 310V260" />
   </>,
-  // code
-  <g stroke="none" fill="currentColor">
-    {['def binary_search(nums, target):', '    lo, hi = 0, len(nums) - 1', '    while lo <= hi:', '        mid = (lo + hi) // 2', 'vector<int> v = {1, 3, 5};', 'sort(v.begin(), v.end());'].map((line, i) => (
-      <text key={line} x="150" y={90 + i * 45} style={{ whiteSpace: 'pre' }}>{line}</text>
-    ))}
-  </g>,
 ]
 
-export function HeroBackdrop() {
+// Cycles the code sample and the diagrams inside one card.
+export function HeroShowcase({ children }: { children: React.ReactNode }) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 text-python opacity-20">
+    <div className="grid">
+      <div className="hero-scene min-w-0 [grid-area:1/1]">{children}</div>
       {SCENES.map((scene, i) => (
-        <svg key={i} viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" className="hero-scene absolute inset-0 size-full font-mono text-2xl" style={{ animationDelay: `${i * 5}s` }} fill="none" stroke="currentColor" strokeWidth="3">
+        <svg key={i} aria-hidden="true" viewBox="80 40 640 320" className="hero-scene size-full min-h-0 font-mono text-2xl text-python [grid-area:1/1]" style={{ animationDelay: `${(i + 1) * 5}s` }} fill="none" stroke="currentColor" strokeWidth="3">
           {scene}
         </svg>
       ))}
