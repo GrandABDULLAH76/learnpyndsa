@@ -1,3 +1,4 @@
+import { CPP_LESSONS } from '@/lib/cpp-lessons'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getLessons, groupByModule } from '@/lib/content'
@@ -109,6 +110,16 @@ export default function RoadmapPage() {
           <li>Revisit solved problems after a week. If you cannot redo them, they are not learned yet.</li>
           <li>Build something you actually want, even if it is tiny. Projects expose gaps that exercises hide.</li>
         </ul>
+      </section>
+      <section className="mt-12 rounded-3xl border border-border bg-python/10 p-6">
+        <h2 className="text-2xl font-semibold">C++ path</h2>
+        <ol className="mt-4 flex gap-3 overflow-x-auto pb-2">
+          {CPP_LESSONS.map((l, i) => (
+            <li key={l.slug} className="w-44 shrink-0 rounded-xl border border-border bg-card p-3">
+              <Link href={`/cpp/${l.slug}`}><span className="text-xs text-python">Step {i + 1}</span><span className="block font-medium">{l.title}</span></Link>
+            </li>
+          ))}
+        </ol>
       </section>
     </div>
   )

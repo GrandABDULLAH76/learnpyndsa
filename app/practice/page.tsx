@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getProblems } from '@/lib/content'
 import { ProblemList } from '@/components/practice/problem-list'
@@ -18,6 +19,11 @@ export default function PracticePage() {
       <div className="mt-10">
         <ProblemList problems={problems} />
       </div>
+      <section className="mt-12 rounded-3xl border border-border bg-python/10 p-6">
+        <h2 className="text-2xl font-semibold">C++ practice</h2>
+        <p className="mt-2 text-muted-foreground">Write C++ and check it against tests.</p>
+        <Link href="/cpp/practice" className="mt-3 inline-block font-semibold text-python">Solve C++ problems →</Link>
+      </section>
     </div>
   )
 }

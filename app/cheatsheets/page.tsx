@@ -116,6 +116,27 @@ export default function CheatsheetsPage() {
           </section>
         ))}
       </div>
+      <section className="mt-12 rounded-3xl border border-border bg-python/10 p-6">
+        <h2 className="text-2xl font-semibold">C++ cheatsheet</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="min-w-0 rounded-xl border border-border bg-card p-4">
+            <h3 className="font-semibold">Basics</h3>
+            <pre className="mt-2 overflow-x-auto text-sm">{"#include <iostream>\nusing namespace std;\nint x = 5;\ncin >> x;\ncout << x << endl;"}</pre>
+          </div>
+          <div className="min-w-0 rounded-xl border border-border bg-card p-4">
+            <h3 className="font-semibold">Control flow</h3>
+            <pre className="mt-2 overflow-x-auto text-sm">{"if (x > 0) { } else { }\nfor (int i = 0; i < 5; i++) { }\nwhile (x > 0) x--;"}</pre>
+          </div>
+          <div className="min-w-0 rounded-xl border border-border bg-card p-4">
+            <h3 className="font-semibold">Containers</h3>
+            <pre className="mt-2 overflow-x-auto text-sm">{"vector<int> v = {1, 2};\nv.push_back(3);\nmap<string, int> m;\nset<int> s;\nstack<int> st;\nqueue<int> q;"}</pre>
+          </div>
+          <div className="min-w-0 rounded-xl border border-border bg-card p-4">
+            <h3 className="font-semibold">Algorithms</h3>
+            <pre className="mt-2 overflow-x-auto text-sm">{"sort(v.begin(), v.end());\nreverse(v.begin(), v.end());\nbinary_search(v.begin(), v.end(), 2);"}</pre>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

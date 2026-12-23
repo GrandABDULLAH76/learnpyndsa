@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { CPP_PROBLEMS } from '@/lib/cpp-problems'
 import { CPP_LESSONS } from '@/lib/cpp-lessons'
 import { ProgressBar } from '@/components/learn/progress-bar'
 import { Button } from '@/components/ui/button'
@@ -20,7 +21,7 @@ export function ProgressDashboard({ totals }: { totals: Totals }) {
   const rows = [
     { label: 'Python lessons', done: count(totals.pythonLessons, progress.lessons), total: totals.pythonLessons.length, href: '/learn/python', tone: 'bg-python' },
     { label: 'DSA lessons', done: count(totals.dsaLessons, progress.lessons), total: totals.dsaLessons.length, href: '/learn/dsa', tone: 'bg-dsa' },
-    { label: 'Practice problems', done: count(totals.problems, progress.problems), total: totals.problems.length, href: '/practice', tone: 'bg-success' },
+    { label: 'Practice problems', done: count([...totals.problems, ...CPP_PROBLEMS.map((p) => `cpp/${p.slug}`)], progress.problems), total: totals.problems.length + CPP_PROBLEMS.length, href: '/practice', tone: 'bg-success' },
     { label: 'Projects', done: count(totals.projects, progress.projects), total: totals.projects.length, href: '/projects', tone: 'bg-foreground' },
     { label: 'C++ lessons', done: count(CPP_LESSONS.map((l) => `cpp/${l.slug}`), progress.lessons), total: CPP_LESSONS.length, href: '/cpp', tone: 'bg-python' },
   ]

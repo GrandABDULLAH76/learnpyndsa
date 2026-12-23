@@ -6,7 +6,7 @@ const START = '#include <iostream>\nusing namespace std;\n\nint main() {\n    co
 const box = 'w-full rounded-xl border border-border p-3 font-mono text-sm'
 const btn = 'rounded-lg border border-border px-4 py-2 text-sm font-medium disabled:opacity-50'
 
-export function CppIde({ initial = START }: { initial?: string }) {
+export function CppIde({ initial = START, onCode }: { initial?: string; onCode?: (code: string) => void }) {
   const [code, setCode] = useState(initial)
   const [stdin, setStdin] = useState('')
   const [output, setOutput] = useState('')
@@ -29,7 +29,13 @@ export function CppIde({ initial = START }: { initial?: string }) {
 
   return (
     <div className="space-y-3">
-      <textarea aria-label="C++ code" spellCheck={false} rows={14} value={code} onChange={(e) => setCode(e.target.value)} className={`${box} bg-code text-code-foreground`} />
+      <div className="flex items-center gap-1.5 rounded-t-xl border border-border bg-card px-4 py-2">
+        <span className="size-3 rounded-full bg-destructive" />
+        <span className="size-3 rounded-full bg-dsa" />
+        <span className="size-3 rounded-full bg-success" />
+        <span className="ml-2 font-mono text-xs">main.cpp</span>
+      </div>
+      <textarea aria-label="C++ code" spellCheck={false} rows={14} value={code} onChange={(e) => { setCode(e.target.value); onCode?.(e.target.value) }} className={`${box} !mt-0 rounded-t-none bg-code leading-6 text-code-foreground`} />
       <textarea aria-label="Program input" placeholder="Input for cin (optional)" rows={2} value={stdin} onChange={(e) => setStdin(e.target.value)} className={`${box} bg-card`} />
       <button type="button" disabled={busy} className={`${btn} bg-primary text-primary-foreground`} onClick={() => send('/api/run', { code, stdin }, (d) => setOutput(d.output ?? ''))}>
         {busy ? 'Working…' : 'Run C++'}
