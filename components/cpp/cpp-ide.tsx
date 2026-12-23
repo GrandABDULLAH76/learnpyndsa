@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { runCpp } from '@/lib/cpp-runtime'
 
 const START = '#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello";\n}\n'
 const box = 'w-full rounded-xl border border-border p-3 font-mono text-sm'
@@ -10,50 +11,33 @@ export function CppIde({ initial = START, onCode }: { initial?: string; onCode?:
   const [code, setCode] = useState(initial)
   const [stdin, setStdin] = useState('')
   const [output, setOutput] = useState('')
-  const [question, setQuestion] = useState('')
-  const [answer, setAnswer] = useState('')
   const [busy, setBusy] = useState(false)
+  const change = (v: string) => { setCode(v); onCode?.(v) }
 
-  async function send(url: string, body: object, done: (d: { output?: string; answer?: string }) => void) {
+  async function run() {
     setBusy(true)
-    try {
-      const res = await fetch(url, { method: 'POST', body: JSON.stringify(body) })
-      done(await res.json())
-    } catch {
-      done({ output: 'Request failed.', answer: 'Request failed.' })
-    }
+    const r = await runCpp(code, stdin)
+    setOutput([r.stdout, r.error].filter(Boolean).join('\n') || '(no output)')
     setBusy(false)
   }
-
-  const ask = (q: string) => send('/api/assist', { code, output, question: q }, (d) => setAnswer(d.answer ?? ''))
+  const ask = (question: string) => window.dispatchEvent(new CustomEvent('ask-ai', { detail: { question, code, output } }))
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-1.5 rounded-t-xl border border-border bg-card px-4 py-2">
-        <span className="size-3 rounded-full bg-destructive" />
-        <span className="size-3 rounded-full bg-dsa" />
-        <span className="size-3 rounded-full bg-success" />
-        <span className="ml-2 font-mono text-xs">main.cpp</span>
-      </div>
-      <textarea aria-label="C++ code" spellCheck={false} rows={14} value={code} onChange={(e) => { setCode(e.target.value); onCode?.(e.target.value) }} className={`${box} !mt-0 rounded-t-none bg-code leading-6 text-code-foreground`} />
+      <textarea aria-label="C++ code (Tab indents, Escape leaves)" spellCheck={false} rows={14} value={code} onChange={(e) => change(e.target.value)}
+        onKeyDown={(e) => {
+          const t = e.currentTarget
+          if (e.key === 'Escape') t.blur()
+          if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); t.setRangeText('    ', t.selectionStart, t.selectionEnd, 'end'); change(t.value) }
+          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !busy) run()
+        }}
+        className={`${box} bg-code leading-6 text-code-foreground`} />
       <textarea aria-label="Program input" placeholder="Input for cin (optional)" rows={2} value={stdin} onChange={(e) => setStdin(e.target.value)} className={`${box} bg-card`} />
-      <button type="button" disabled={busy} className={`${btn} bg-primary text-primary-foreground`} onClick={() => send('/api/run', { code, stdin }, (d) => setOutput(d.output ?? ''))}>
-        {busy ? 'Working…' : 'Run C++'}
-      </button>
-      {output && <pre className={`${box} overflow-x-auto bg-card`}>{output}</pre>}
-      <div className="rounded-xl border border-border bg-card p-4">
-        <p className="font-semibold">AI assistant</p>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {['Explain this code', 'Find the bug', 'Give me a hint'].map((q) => (
-            <button key={q} type="button" disabled={busy} className={btn} onClick={() => ask(q)}>{q}</button>
-          ))}
-        </div>
-        <div className="mt-2 flex gap-2">
-          <input aria-label="Ask the assistant" placeholder="Ask a question" value={question} onChange={(e) => setQuestion(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-sm" />
-          <button type="button" disabled={busy || !question} className={btn} onClick={() => ask(question)}>Ask</button>
-        </div>
-        {answer && <p className="mt-3 whitespace-pre-wrap text-sm">{answer}</p>}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" disabled={busy} onClick={run} className={`${btn} bg-primary text-primary-foreground`}>{busy ? 'Compiling… (first run downloads the compiler)' : 'Run C++'}</button>
+        {['Explain this code', 'Find the bug', 'Give me a hint'].map((q) => <button key={q} type="button" className={btn} onClick={() => ask(q)}>{q}</button>)}
       </div>
+      {output && <pre aria-live="polite" className={`${box} overflow-x-auto bg-card`}>{output}</pre>}
     </div>
   )
 }

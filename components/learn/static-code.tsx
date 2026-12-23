@@ -43,7 +43,7 @@ function highlight(code: string): ReactNode[] {
 }
 
 export function StaticCode({ code, language }: { code: string; language: string }) {
-  const isPython = language === 'py'
+  const isPython = language === 'py' || language === 'python'
   return (
     <pre className="not-prose my-6 overflow-x-auto rounded-xl border border-border bg-code px-4 py-3.5 font-mono text-[0.8125rem] leading-relaxed text-code-foreground shadow-sm">
       <code>{isPython ? highlight(code) : code}</code>

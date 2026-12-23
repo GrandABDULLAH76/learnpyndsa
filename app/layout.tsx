@@ -1,4 +1,4 @@
-import { Reveal } from '@/components/site/reveal'
+import { ChatWidget } from '@/components/site/chat-widget'
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
@@ -10,12 +10,13 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://v0-learnpy.vercel.app'),
   title: {
     default: 'Forge: Learn Python & DSA free, beginner to expert',
     template: '%s | Forge',
   },
   description:
-    'A free learning path for Python and Data Structures & Algorithms with interactive lessons, an in-browser code runner, practice problems, projects and a roadmap. No signup.',
+    'A free learning path for Python, C++ and Data Structures & Algorithms with interactive lessons, an in-browser code runner, practice problems, projects and a roadmap. No signup.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -50,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         {process.env.NODE_ENV === 'production' && <Analytics />}
-        <Reveal />
+        <ChatWidget />
       </body>
     </html>
   )

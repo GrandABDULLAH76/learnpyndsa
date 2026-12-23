@@ -8,32 +8,12 @@ export function Footer() {
         <div className="max-w-xs">
           <Logo />
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            A free, no-signup path from your first print() to confident problem solving. Everything runs in your browser.
+            A free, no-signup path from your first print() to confident problem solving. Your code runs in your browser.
           </p>
         </div>
-        <FooterColumn
-          title="Learn"
-          links={[
-            ['Python course', '/learn/python'],
-            ['DSA course', '/learn/dsa'],
-            ['Roadmap', '/roadmap'],
-          ]}
-        />
-        <FooterColumn
-          title="Practice"
-          links={[
-            ['Problems', '/practice'],
-            ['Projects', '/projects'],
-            ['Playground', '/playground'],
-          ]}
-        />
-        <FooterColumn
-          title="Reference"
-          links={[
-            ['Cheatsheets', '/cheatsheets'],
-            ['My progress', '/progress'],
-          ]}
-        />
+        <FooterColumn title="Learn" links={[['Python course', '/learn/python'], ['DSA course', '/learn/dsa'], ['C++ course', '/cpp'], ['Roadmap', '/roadmap']]} />
+        <FooterColumn title="Practice" links={[['Problems', '/practice'], ['Projects', '/projects'], ['Playground', '/playground']]} />
+        <FooterColumn title="Reference" links={[['Cheatsheets', '/cheatsheets'], ['My progress', '/progress']]} />
       </div>
     </footer>
   )

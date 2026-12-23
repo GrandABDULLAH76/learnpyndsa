@@ -27,13 +27,17 @@ export function LanguageSwitch({ children, code, cppView }: { children: React.Re
           </button>
         ))}
       </div>
-      {cpp ? (
-        <div>
-          {cppView ?? <CppIde initial={code} />}
+      {cpp && (
+        <div className="mb-8">
+          {cppView ?? (
+            <>
+              <p className="mb-2 text-sm text-muted-foreground">Try the idea in C++ here. Lesson snippets below are in Python.</p>
+              <CppIde initial={code} />
+            </>
+          )}
         </div>
-      ) : (
-        children
       )}
+      {(!cpp || !cppView) && children}
     </>
   )
 }
