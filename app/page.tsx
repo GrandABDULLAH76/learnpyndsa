@@ -1,3 +1,4 @@
+import { HeroBackdrop } from '@/components/site/hero-backdrop'
 import { Typewriter } from '@/components/site/typewriter'
 import { PythonTips } from '@/components/site/python-tips'
 import Link from 'next/link'
@@ -32,6 +33,7 @@ export default function HomePage() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-border">
+        <HeroBackdrop />
         <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-32 size-[30rem] rounded-full bg-python/25 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-24 size-[30rem] rounded-full bg-dsa/25 blur-3xl" />
         <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:items-center">

@@ -302,3 +302,27 @@ main :focus-visible {
   outline: 2px solid var(--python);
   outline-offset: 2px;
 }
+
+/* Landing page background: four scenes that fade into each other */
+.hero-scene {
+  opacity: 0;
+}
+
+.hero-scene:first-child {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scene:first-child {
+    opacity: 0;
+  }
+  .hero-scene {
+    animation: scene 20s infinite both;
+  }
+}
+
+@keyframes scene {
+  0% { opacity: 0; transform: scale(1); }
+  5%, 25% { opacity: 1; }
+  30%, 100% { opacity: 0; transform: scale(1.06); }
+}
