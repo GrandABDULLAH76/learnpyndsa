@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { CPP_LESSONS } from '@/lib/cpp-lessons'
 import { ProgressBar } from '@/components/learn/progress-bar'
 import { Button } from '@/components/ui/button'
 import { resetProgress, streak, useProgress } from '@/lib/progress'
@@ -21,17 +22,19 @@ export function ProgressDashboard({ totals }: { totals: Totals }) {
     { label: 'DSA lessons', done: count(totals.dsaLessons, progress.lessons), total: totals.dsaLessons.length, href: '/learn/dsa', tone: 'bg-dsa' },
     { label: 'Practice problems', done: count(totals.problems, progress.problems), total: totals.problems.length, href: '/practice', tone: 'bg-success' },
     { label: 'Projects', done: count(totals.projects, progress.projects), total: totals.projects.length, href: '/projects', tone: 'bg-foreground' },
+    { label: 'C++ lessons', done: count(CPP_LESSONS.map((l) => `cpp/${l.slug}`), progress.lessons), total: CPP_LESSONS.length, href: '/cpp', tone: 'bg-python' },
   ]
   const done = rows.reduce((s, r) => s + r.done, 0)
   const total = rows.reduce((s, r) => s + r.total, 0)
   const pct = total ? Math.round((done / total) * 100) : 0
 
-  const [py, dsa, solved, built] = rows.map((r) => r.done)
+  const [py, dsa, solved, built, cpp] = rows.map((r) => r.done)
   const days = streak(progress.days)
   const badges = [
     { icon: '🌱', name: 'First step', goal: 'Complete 1 item', have: done, need: 1 },
     { icon: '🐍', name: 'Python starter', goal: 'Finish 5 Python lessons', have: py, need: 5 },
     { icon: '🧠', name: 'DSA explorer', goal: 'Finish 5 DSA lessons', have: dsa, need: 5 },
+    { icon: '⚙️', name: 'C++ starter', goal: 'Finish 5 C++ lessons', have: cpp, need: 5 },
     { icon: '🎯', name: 'Problem solver', goal: 'Solve 5 problems', have: solved, need: 5 },
     { icon: '🛠️', name: 'Builder', goal: 'Complete 1 project', have: built, need: 1 },
     { icon: '🔥', name: 'On a roll', goal: '3-day streak', have: days, need: 3 },

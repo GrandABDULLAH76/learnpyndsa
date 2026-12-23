@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { LanguageSwitch } from '@/components/cpp/language-switch'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getLessons, groupByModule } from '@/lib/content'
@@ -48,7 +50,25 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
       <h1 className="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{COPY[track].title}</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty">{COPY[track].blurb}</p>
       <div className="mt-10">
-        <TrackOutline track={track} groups={groups} />
+        {track === 'dsa' ? (
+          <LanguageSwitch
+            cppView={
+              <ul className="space-y-2">
+                {lessons.map((l) => (
+                  <li key={l.slug}>
+                    <Link href={`/learn/dsa/${l.slug}`} className="block rounded-xl border border-border bg-card p-4 font-medium">
+                      {l.title} <span className="text-sm text-dsa">· C++</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            }
+          >
+            <TrackOutline track={track} groups={groups} />
+          </LanguageSwitch>
+        ) : (
+          <TrackOutline track={track} groups={groups} />
+        )}
       </div>
     </div>
   )
