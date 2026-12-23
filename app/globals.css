@@ -266,3 +266,39 @@ main h1 {
     background-position: 100% 100%;
   }
 }
+
+/* Site-wide look: background, header, cards and code blocks */
+body {
+  background-image:
+    radial-gradient(60rem 40rem at 0% 0%, color-mix(in oklab, var(--python) 16%, transparent), transparent 70%),
+    radial-gradient(50rem 40rem at 100% 30%, color-mix(in oklab, var(--dsa) 14%, transparent), transparent 70%),
+    linear-gradient(color-mix(in oklab, var(--border) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--border) 45%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  background-attachment: fixed;
+}
+
+body header {
+  background: color-mix(in oklab, var(--background) 75%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 4px 24px rgb(0 0 0 / 0.06);
+}
+
+main .rounded-xl.border,
+main .rounded-2xl.border,
+main .rounded-3xl.border {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.18);
+}
+
+main h2 {
+  letter-spacing: -0.02em;
+}
+
+main pre {
+  border-radius: 0.75rem;
+}
+
+main :focus-visible {
+  outline: 2px solid var(--python);
+  outline-offset: 2px;
+}

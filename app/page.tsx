@@ -1,3 +1,5 @@
+import { Typewriter } from '@/components/site/typewriter'
+import { PythonTips } from '@/components/site/python-tips'
 import Link from 'next/link'
 import { ArrowRight, BookOpen, Code2, Dumbbell, Hammer, LineChart, ShieldCheck } from 'lucide-react'
 import { getLessons, getProblems, getProjects } from '@/lib/content'
@@ -38,6 +40,7 @@ export default function HomePage() {
             <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-6xl">
               Learn <span className="text-python">Python</span> and <span className="text-dsa">DSA</span> by writing code.
             </h1>
+            <Typewriter />
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
               Read a short lesson, run the code, solve a problem and watch your progress grow.
             </p>
@@ -105,6 +108,8 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+
+      <PythonTips />
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="rounded-2xl bg-primary px-6 py-10 text-primary-foreground sm:px-10">
