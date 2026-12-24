@@ -122,23 +122,25 @@ export function HeroTypingText({ soundOn }: { soundOn: boolean }) {
     let timer: ReturnType<typeof setTimeout>
 
     if (phase === 'pause') {
-      timer = setTimeout(() => setPhase('erasing'), 2400)
+      timer = setTimeout(() => setPhase('erasing'), 3000)
     } else if (phase === 'erasing') {
       if (len > 0) {
         timer = setTimeout(() => {
           setLen((l) => l - 1)
-          if (soundRef.current && len % 3 === 0) playKeyClick(true)
-        }, 16)
+          if (soundRef.current && len % 2 === 0) playKeyClick(true)
+        }, 32)
       } else {
         setIdx((i) => (i + 1) % SUBHEADINGS.length)
         setPhase('typing')
       }
     } else {
       if (len < current.length) {
+        const ch = current[len]
+        const delay = ch === ' ' ? 45 : ch === ',' || ch === '.' ? 130 : 58 + Math.random() * 24
         timer = setTimeout(() => {
           setLen((l) => l + 1)
-          if (soundRef.current && len % 2 === 0) playKeyClick(false)
-        }, 28)
+          if (soundRef.current && ch !== ' ') playKeyClick(false)
+        }, delay)
       } else {
         setPhase('pause')
       }
@@ -157,20 +159,12 @@ export function HeroTypingText({ soundOn }: { soundOn: boolean }) {
   )
 }
 
-export function HeroCodeShowcase({
-  soundOn,
-  onToggleSound,
-}: {
-  soundOn: boolean
-  onToggleSound: () => void
-}) {
+export function HeroCodeShowcase() {
   const [snipIdx, setSnipIdx] = useState(0)
   const [len, setLen] = useState(0)
   const [phase, setPhase] = useState<'typing' | 'pause' | 'erasing'>('typing')
   const [paused, setPaused] = useState(false)
   const [copied, setCopied] = useState(false)
-  const soundRef = useRef(soundOn)
-  soundRef.current = soundOn
 
   const snippet = SNIPPETS[snipIdx]
 
@@ -182,22 +176,20 @@ export function HeroCodeShowcase({
     if (phase === 'typing') {
       if (len < target.length) {
         const ch = target[len]
-        const delay = ch === '\n' ? 75 : ch === ' ' ? 14 : 22 + Math.random() * 14
+        const delay = ch === '\n' ? 120 : ch === ' ' ? 22 : 42 + Math.random() * 22
         timer = setTimeout(() => {
           setLen((l) => l + 1)
-          if (soundRef.current && ch !== ' ' && ch !== '\n') playKeyClick(false)
         }, delay)
       } else {
         setPhase('pause')
       }
     } else if (phase === 'pause') {
-      timer = setTimeout(() => setPhase('erasing'), 2100)
+      timer = setTimeout(() => setPhase('erasing'), 2800)
     } else {
       if (len > 0) {
         timer = setTimeout(() => {
-          setLen((l) => Math.max(0, l - 4))
-          if (soundRef.current && len % 12 < 4) playKeyClick(true)
-        }, 12)
+          setLen((l) => Math.max(0, l - 3))
+        }, 20)
       } else {
         setSnipIdx((i) => (i + 1) % SNIPPETS.length)
         setPhase('typing')
@@ -245,18 +237,6 @@ export function HeroCodeShowcase({
         </div>
 
         <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={onToggleSound}
-            aria-pressed={soundOn}
-            aria-label={soundOn ? 'Mute typing sound' : 'Enable typing sound'}
-            title={soundOn ? 'Mute typing sound' : 'Enable typing sound'}
-            className={`inline-flex size-7 items-center justify-center rounded-md border transition ${
-              soundOn ? 'border-python/50 bg-python/15 text-python' : 'border-border text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            {soundOn ? <Volume2 className="size-3.5" /> : <VolumeX className="size-3.5" />}
-          </button>
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
@@ -335,7 +315,7 @@ export function HeroShowcase({ children }: { children?: React.ReactNode }) {
         {children}
       </div>
 
-      <HeroCodeShowcase soundOn={soundOn} onToggleSound={toggleSound} />
+      <HeroCodeShowcase />
     </div>
   )
 }
