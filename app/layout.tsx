@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 export const metadata: Metadata = {
   metadataBase: new URL('https://v0-learnpy.vercel.app'),
   title: {
-    default: 'StackCraft: Learn Python, C++ & DSA free, beginner to advanced',
-    template: '%s | StackCraft',
+    default: 'Axon: Learn Python, C++ & DSA free, beginner to advanced',
+    template: '%s | Axon',
   },
   description:
     'A free learning path for Python, C++ and Data Structures & Algorithms with interactive lessons, visualizers, an in-browser code runner, practice problems, projects and a roadmap. No signup.',

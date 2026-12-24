@@ -28,19 +28,21 @@ export function BrandMark({ className = 'size-8' }: { className?: string }) {
   return (
     <svg viewBox="0 0 36 36" fill="none" className={className} aria-hidden="true">
       <rect width="36" height="36" rx="9" className="fill-primary" />
-      <path d="M18 7.5L29 13L18 18.5L7 13L18 7.5Z" fill="#3B82F6" />
-      <path d="M7.5 18.5L18 23.8L28.5 18.5" stroke="#8B5CF6" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M7.5 24.5L18 29.8L28.5 24.5" stroke="#F59E0B" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M9.5 26.5L18 9L26.5 26.5" className="stroke-primary-foreground" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12.8 20.4H23.2" stroke="#8B5CF6" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="18" cy="9" r="2.8" fill="#3B82F6" />
+      <circle cx="9.5" cy="26.5" r="2.5" fill="#8B5CF6" />
+      <circle cx="26.5" cy="26.5" r="2.5" fill="#F59E0B" />
     </svg>
   )
 }
 
 export function Logo() {
   return (
-    <Link href="/" className="group flex shrink-0 items-center gap-2.5 font-semibold tracking-tight" aria-label="StackCraft home">
+    <Link href="/" className="group flex shrink-0 items-center gap-2.5 font-semibold tracking-tight" aria-label="Axon home">
       <BrandMark className="size-8 transition-transform duration-200 group-hover:scale-105" />
       <span className="flex flex-col leading-none">
-        <span className="text-[1.0625rem] font-bold tracking-tight">StackCraft</span>
+        <span className="text-[1.125rem] font-bold tracking-tight">Axon</span>
         <span className="hidden font-mono text-[0.625rem] font-medium tracking-wider text-muted-foreground sm:block">
           PY · C++ · DSA
         </span>

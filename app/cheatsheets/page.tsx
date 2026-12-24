@@ -70,7 +70,7 @@ using namespace std;
 
 int main() {
     int n = 5; long long big = 10000000000LL; double d = 3.14;
-    char ch = 'A'; bool ok = true; string name = "StackCraft";
+    char ch = 'A'; bool ok = true; string name = "Axon";
     cin >> n;
     cout << name << " " << n << "\\n";
 

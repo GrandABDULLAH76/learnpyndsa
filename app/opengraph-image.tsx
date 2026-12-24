@@ -17,7 +17,7 @@ export default function Image() {
           gap: 18,
         }}
       >
-        <div style={{ fontSize: 72, fontWeight: 700, letterSpacing: '-0.03em' }}>StackCraft</div>
+        <div style={{ fontSize: 72, fontWeight: 700, letterSpacing: '-0.03em' }}>Axon</div>
         <div style={{ fontSize: 32, color: '#a1a8b8' }}>Learn Python, C++20 &amp; DSA in your browser</div>
       </div>
     ),
