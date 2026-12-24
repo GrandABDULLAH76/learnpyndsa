@@ -53,7 +53,7 @@ export function ProgressDashboard({ totals }: { totals: Totals }) {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = 'forge-progress-backup.json'
+    a.download = 'stackcraft-progress-backup.json'
     a.click()
     URL.revokeObjectURL(url)
     setBackupMsg('Backup downloaded!')

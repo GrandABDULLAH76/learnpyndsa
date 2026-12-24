@@ -25,7 +25,7 @@ using namespace std;
 
 int main() {
     cout << "Hello, C++!" << "\\n";
-    cout << "Welcome to Forge." << "\\n";
+    cout << "Welcome to StackCraft." << "\\n";
     return 0;
 }
 `,

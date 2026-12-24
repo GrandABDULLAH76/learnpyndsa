@@ -1,6 +1,6 @@
 {
-  "name": "Forge — Learn Python, C++ & DSA",
-  "short_name": "Forge",
+  "name": "StackCraft — Learn Python, C++ & DSA",
+  "short_name": "StackCraft",
   "description": "Free interactive learning platform for Python, C++20, and Data Structures & Algorithms.",
   "start_url": "/",
   "display": "standalone",
