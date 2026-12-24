@@ -50,18 +50,15 @@ export function LanguageSwitch({
           ))}
         </div>
         {!hideLabel && code && cpp && (
-          <span className="text-xs text-muted-foreground">Try the C++20 version below — lesson explanations apply to both languages.</span>
+          <span className="text-xs text-muted-foreground">
+            Runnable C++20 implementation — explanations below apply to both Python and C++.
+          </span>
         )}
       </div>
 
       {cpp && (
         <div className="mb-8">
-          {cppView ?? (
-            <div className="rounded-2xl border border-cpp/30 bg-cpp/5 p-4">
-              <p className="mb-3 text-sm font-medium text-cpp">Runnable C++20 example</p>
-              <CppIde initial={code} minHeight="220px" showStdin={false} />
-            </div>
-          )}
+          {cppView ?? <CppIde initial={code} minHeight="220px" showStdin={false} />}
         </div>
       )}
 

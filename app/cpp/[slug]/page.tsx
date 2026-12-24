@@ -4,8 +4,8 @@ import { ArrowLeft, ArrowRight, Clock } from 'lucide-react'
 import { Markdown } from '@/components/learn/markdown'
 import { Quiz } from '@/components/learn/quiz'
 import { CompleteButton } from '@/components/learn/complete-button'
+import { LessonSidebar } from '@/components/learn/lesson-sidebar'
 import { CppIde } from '@/components/cpp/cpp-ide'
-import { DoneMark } from '@/components/cpp/done-mark'
 import { VisitTracker } from '@/components/site/visit-tracker'
 import { CPP_LESSONS, getCppGroups } from '@/lib/cpp-lessons'
 import { LEVEL_LABEL } from '@/lib/types'
@@ -28,35 +28,11 @@ export default async function CppLessonPage({ params }: { params: Promise<{ slug
   const lesson = CPP_LESSONS[i]
   const prev = CPP_LESSONS[i - 1]
   const next = CPP_LESSONS[i + 1]
-  const groups = getCppGroups()
-
-  const sidebar = (
-    <nav aria-label="C++ lessons" className="space-y-5 text-sm">
-      {groups.map((group) => (
-        <div key={group.module}>
-          <p className="mb-1.5 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{group.module}</p>
-          <ul className="space-y-0.5">
-            {group.lessons.map((l) => {
-              const active = l.slug === slug
-              return (
-                <li key={l.slug}>
-                  <Link
-                    href={`/cpp/${l.slug}`}
-                    aria-current={active ? 'page' : undefined}
-                    className={`flex items-center justify-between gap-2 rounded-md px-2 py-1.5 transition-colors hover:bg-muted ${active ? 'bg-accent font-medium' : ''
-                      }`}
-                  >
-                    <span className="truncate">{l.title}</span>
-                    <DoneMark slug={`cpp/${l.slug}`} />
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      ))}
-    </nav>
-  )
+  const groups = getCppGroups().map((g) => ({
+    level: g.level,
+    module: g.module,
+    lessons: g.lessons.map((l) => ({ slug: l.slug, title: l.title, summary: l.text, minutes: l.minutes })),
+  }))
 
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
@@ -64,25 +40,27 @@ export default async function CppLessonPage({ params }: { params: Promise<{ slug
       <aside className="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-2">
         <details className="rounded-xl border border-border bg-card p-3 lg:hidden">
           <summary className="cursor-pointer text-sm font-medium">All C++ lessons</summary>
-          <div className="mt-3">{sidebar}</div>
+          <div className="mt-3">
+            <LessonSidebar track="cpp" groups={groups} current={slug} />
+          </div>
         </details>
         <div className="hidden lg:block">
           <Link href="/cpp" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-3.5" /> C++ course
+            <ArrowLeft className="size-3.5" /> C++
           </Link>
-          {sidebar}
+          <LessonSidebar track="cpp" groups={groups} current={slug} />
         </div>
       </aside>
 
       <article className="min-w-0 max-w-3xl">
         <header className="mb-8">
-          <p className="font-mono text-sm text-cpp">
-            C++ · {LEVEL_LABEL[lesson.level]} · {lesson.module}
+          <p className="font-mono text-sm text-muted-foreground">
+            {LEVEL_LABEL[lesson.level]} · {lesson.module}
           </p>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{lesson.title}</h1>
           <p className="mt-3 text-lg text-muted-foreground text-pretty">{lesson.text}</p>
           <p className="mt-3 flex items-center gap-1.5 text-sm text-muted-foreground">
-            <Clock className="size-4" aria-hidden="true" /> {lesson.minutes} minute read. Edit and run the C++20 example below (Ctrl/Cmd + Enter).
+            <Clock className="size-4" aria-hidden="true" /> {lesson.minutes} minute read. Edit any example and press Run (or Ctrl/Cmd + Enter).
           </p>
         </header>
 
@@ -117,7 +95,7 @@ export default async function CppLessonPage({ params }: { params: Promise<{ slug
               ) : (
                 <Link
                   href="/cpp/practice"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-cpp px-3 text-sm font-medium text-white hover:opacity-90"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-sm hover:bg-muted"
                 >
                   Practice C++ <ArrowRight className="size-4" />
                 </Link>

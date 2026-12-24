@@ -4,13 +4,17 @@ import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { Check, Search } from 'lucide-react'
 import { useProgress } from '@/lib/progress'
-import { LEVEL_LABEL, LEVELS, type Level, type Track } from '@/lib/types'
+import { LEVEL_LABEL, LEVELS, type Level } from '@/lib/types'
 import { cn } from '@/lib/utils'
+
+export type ProblemTrack = 'python' | 'dsa' | 'cpp'
 
 export interface ProblemRow {
   slug: string
+  progressKey: string
+  href: string
   title: string
-  track: Track
+  track: ProblemTrack
   level: Level
   topic: string
 }
@@ -19,6 +23,12 @@ const LEVEL_TONE: Record<Level, string> = {
   beginner: 'text-success',
   intermediate: 'text-dsa',
   advanced: 'text-destructive',
+}
+
+const TRACK_TEXT: Record<ProblemTrack, string> = {
+  python: 'Python',
+  dsa: 'DSA',
+  cpp: 'C++',
 }
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -37,9 +47,15 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   )
 }
 
-export function ProblemList({ problems }: { problems: ProblemRow[] }) {
+export function ProblemList({
+  problems,
+  defaultTrack = 'all',
+}: {
+  problems: ProblemRow[]
+  defaultTrack?: ProblemTrack | 'all'
+}) {
   const progress = useProgress()
-  const [track, setTrack] = useState<Track | 'all'>('all')
+  const [track, setTrack] = useState<ProblemTrack | 'all'>(defaultTrack)
   const [level, setLevel] = useState<Level | 'all'>('all')
   const [status, setStatus] = useState<'all' | 'todo' | 'solved'>('all')
   const [query, setQuery] = useState('')
@@ -49,15 +65,15 @@ export function ProblemList({ problems }: { problems: ProblemRow[] }) {
     return problems.filter((p) => {
       if (track !== 'all' && p.track !== track) return false
       if (level !== 'all' && p.level !== level) return false
-      const solved = Boolean(progress.problems[p.slug])
+      const solved = Boolean(progress.problems[p.progressKey])
       if (status === 'solved' && !solved) return false
       if (status === 'todo' && solved) return false
-      if (q && !`${p.title} ${p.topic}`.toLowerCase().includes(q)) return false
+      if (q && !`${p.title} ${p.topic} ${TRACK_TEXT[p.track]}`.toLowerCase().includes(q)) return false
       return true
     })
   }, [problems, track, level, status, query, progress.problems])
 
-  const solvedCount = problems.filter((p) => progress.problems[p.slug]).length
+  const solvedCount = problems.filter((p) => progress.problems[p.progressKey]).length
 
   return (
     <div>
@@ -80,6 +96,7 @@ export function ProblemList({ problems }: { problems: ProblemRow[] }) {
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Track">
             <Chip active={track === 'all'} onClick={() => setTrack('all')}>All tracks</Chip>
             <Chip active={track === 'python'} onClick={() => setTrack('python')}>Python</Chip>
+            <Chip active={track === 'cpp'} onClick={() => setTrack('cpp')}>C++</Chip>
             <Chip active={track === 'dsa'} onClick={() => setTrack('dsa')}>DSA</Chip>
           </div>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Difficulty">
@@ -100,10 +117,10 @@ export function ProblemList({ problems }: { problems: ProblemRow[] }) {
 
       <ul className="mt-6 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
         {filtered.map((p) => {
-          const solved = Boolean(progress.problems[p.slug])
+          const solved = Boolean(progress.problems[p.progressKey])
           return (
-            <li key={p.slug}>
-              <Link href={`/practice/${p.slug}`} className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-muted">
+            <li key={p.progressKey}>
+              <Link href={p.href} className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-muted">
                 <span
                   className={cn(
                     'flex size-6 shrink-0 items-center justify-center rounded-full border',
@@ -118,7 +135,7 @@ export function ProblemList({ problems }: { problems: ProblemRow[] }) {
                   <span className="block text-sm text-muted-foreground">{p.topic}</span>
                 </span>
                 <span className="hidden text-xs font-medium uppercase tracking-wide text-muted-foreground sm:block">
-                  {p.track === 'python' ? 'Python' : 'DSA'}
+                  {TRACK_TEXT[p.track]}
                 </span>
                 <span className={cn('w-24 text-right text-sm font-medium', LEVEL_TONE[p.level])}>{LEVEL_LABEL[p.level]}</span>
                 <span className="sr-only">{solved ? 'Solved' : 'Not solved'}</span>

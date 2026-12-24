@@ -60,6 +60,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       kind: 'C++',
       detail: `${l.module} · ${l.text}`,
     })),
+    {
+      title: 'DSA Visualizers Lab',
+      href: '/learn/dsa/visualizers',
+      kind: 'Visualizer',
+      detail: 'Interactive Sorting, Binary Search, Two Pointers, Sliding Window, Stacks & Queues, BFS/DFS, and DP visualizers',
+    },
     ...getProblems().map((p) => ({
       title: p.title,
       href: `/practice/${p.slug}`,
@@ -68,7 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     })),
     ...CPP_PROBLEMS.map((p) => ({
       title: `${p.title} (C++)`,
-      href: '/cpp/practice',
+      href: `/cpp/practice/${p.slug}`,
       kind: 'C++ Practice',
       detail: `${p.topic} · ${p.level}`,
     })),

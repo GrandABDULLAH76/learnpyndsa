@@ -111,12 +111,16 @@ export default function RoadmapPage() {
           <li>Build something you actually want, even if it is tiny. Projects expose gaps that exercises hide.</li>
         </ul>
       </section>
-      <section className="mt-12 rounded-3xl border border-border bg-python/10 p-6">
-        <h2 className="text-2xl font-semibold">C++ path</h2>
+      <section className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <h2 className="text-xl font-semibold tracking-tight">C++20 path</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Follow the exact same beginner-to-advanced progression with in-browser Clang WASM compilation.</p>
         <ol className="mt-4 flex gap-3 overflow-x-auto pb-2">
           {CPP_LESSONS.map((l, i) => (
-            <li key={l.slug} className="w-44 shrink-0 rounded-xl border border-border bg-card p-3">
-              <Link href={`/cpp/${l.slug}`}><span className="text-xs text-python">Step {i + 1}</span><span className="block font-medium">{l.title}</span></Link>
+            <li key={l.slug} className="w-44 shrink-0 rounded-xl border border-border bg-background p-3">
+              <Link href={`/cpp/${l.slug}`}>
+                <span className="font-mono text-xs text-cpp">Step {i + 1}</span>
+                <span className="mt-0.5 block text-sm font-medium">{l.title}</span>
+              </Link>
             </li>
           ))}
         </ol>

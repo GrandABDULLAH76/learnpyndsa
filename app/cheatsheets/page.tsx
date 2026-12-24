@@ -61,6 +61,60 @@ import math
 math.gcd(a, b); math.isqrt(n); math.inf; math.comb(n, k)`,
   },
   {
+    title: 'C++20 essentials',
+    language: 'cpp',
+    code: `#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int n = 5; long long big = 10000000000LL; double d = 3.14;
+    char ch = 'A'; bool ok = true; string name = "Forge";
+    cin >> n;
+    cout << name << " " << n << "\\n";
+
+    // Control flow
+    if (n > 0) { /* ... */ } else if (n == 0) { /* ... */ } else { /* ... */ }
+    for (int i = 0; i < n; i++) { /* ... */ }
+    for (const auto& x : name) { /* ... */ }
+    while (n > 0) n--;
+    return 0;
+}`,
+  },
+  {
+    title: 'C++20 STL containers & algorithms',
+    language: 'cpp',
+    code: `#include <algorithm>
+#include <map>
+#include <numeric>
+#include <queue>
+#include <set>
+#include <stack>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+
+// Dynamic array & sorting
+vector<int> v = {3, 1, 2};
+v.push_back(4);
+sort(v.begin(), v.end());
+reverse(v.begin(), v.end());
+auto it = lower_bound(v.begin(), v.end(), 2);
+int sum = accumulate(v.begin(), v.end(), 0);
+
+// Hashing (O(1) avg) vs ordered BST (O(log n))
+unordered_map<string, int> freq; freq.contains("py");
+unordered_set<int> seen;
+map<int, int> orderedMap;
+set<int> orderedSet;
+
+// Adapters
+stack<int> st;
+queue<int> q;
+priority_queue<int> maxHeap;
+priority_queue<int, vector<int>, greater<int>> minHeap;`,
+  },
+  {
     title: 'Big-O at a glance',
     note: 'Average case unless noted.',
     language: 'text',
@@ -116,27 +170,6 @@ export default function CheatsheetsPage() {
           </section>
         ))}
       </div>
-      <section className="mt-12 rounded-3xl border border-cpp/30 bg-cpp/5 p-6">
-        <h2 className="text-2xl font-semibold">C++20 cheatsheet</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="min-w-0 rounded-xl border border-border bg-card p-4">
-            <h3 className="font-semibold">Basics & I/O</h3>
-            <StaticCode language="cpp" code={`#include <iostream>\nusing namespace std;\n\nint x = 5;\ncin >> x;\ncout << x << "\\n";`} />
-          </div>
-          <div className="min-w-0 rounded-xl border border-border bg-card p-4">
-            <h3 className="font-semibold">Control flow</h3>
-            <StaticCode language="cpp" code={`if (x > 0) { /* ... */ } else { /* ... */ }\nfor (int i = 0; i < n; i++) { /* ... */ }\nfor (const auto& v : items) { /* ... */ }\nwhile (x > 0) x--;`} />
-          </div>
-          <div className="min-w-0 rounded-xl border border-border bg-card p-4">
-            <h3 className="font-semibold">STL Containers</h3>
-            <StaticCode language="cpp" code={`vector<int> v = {1, 2}; v.push_back(3);\nunordered_map<string, int> freq;\nunordered_set<int> seen;\nmap<int, int> ordered;\nstack<int> st; queue<int> q;\npriority_queue<int> maxHeap;`} />
-          </div>
-          <div className="min-w-0 rounded-xl border border-border bg-card p-4">
-            <h3 className="font-semibold">Algorithms</h3>
-            <StaticCode language="cpp" code={`sort(v.begin(), v.end());\nreverse(v.begin(), v.end());\nauto it = lower_bound(v.begin(), v.end(), x);\nbinary_search(v.begin(), v.end(), 2);\nint sum = accumulate(v.begin(), v.end(), 0);`} />
-          </div>
-        </div>
-      </section>
     </div>
   )
 }
