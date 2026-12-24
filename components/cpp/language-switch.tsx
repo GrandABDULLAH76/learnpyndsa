@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { decodeShare } from '@/lib/share'
 import { CppIde } from './cpp-ide'
 
 export function LanguageSwitch({
@@ -18,6 +19,11 @@ export function LanguageSwitch({
 
   useEffect(() => {
     try {
+      const shared = decodeShare(window.location.hash)
+      if (shared) {
+        setCpp(shared.lang === 'cpp')
+        return
+      }
       setCpp(localStorage.getItem('dsaLang') === 'cpp')
     } catch { }
   }, [])

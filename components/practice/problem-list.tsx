@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
-import { Check, Search } from 'lucide-react'
+import { Check, Layers, Search } from 'lucide-react'
+import { ProgressBar } from '@/components/learn/progress-bar'
 import { useProgress } from '@/lib/progress'
 import { LEVEL_LABEL, LEVELS, type Level } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -18,6 +19,31 @@ export interface ProblemRow {
   level: Level
   topic: string
 }
+
+const STUDY_LISTS = [
+  {
+    id: 'interview',
+    title: 'Interview Essentials',
+    blurb: 'Core hashing, two pointers, binary search, stacks, and DP patterns.',
+    slugs: [
+      'two-sum', 'valid-anagram', 'valid-parentheses', 'buy-sell-stock', 'binary-search',
+      'merge-sorted-arrays', 'longest-substring', 'merge-intervals', 'daily-temperatures',
+      'max-subarray', 'coin-change', 'house-robber',
+    ],
+  },
+  {
+    id: 'python-basics',
+    title: 'Python Warmup',
+    blurb: 'Loops, strings, lists, and dictionaries for beginners.',
+    slugs: ['celsius-to-fahrenheit', 'fizzbuzz', 'count-vowels', 'factorial', 'second-largest', 'word-frequency', 'longest-common-prefix'],
+  },
+  {
+    id: 'cpp-stl',
+    title: 'C++20 STL Mastery',
+    blurb: 'Vectors, unordered maps/sets, stacks, binary search, and DSU in C++.',
+    slugs: ['sum', 'largest', 'count-distinct', 'balanced-brackets', 'two-sum-cpp', 'sliding-window-max-sum', 'count-components-cpp', 'lis-cpp'],
+  },
+] as const
 
 const LEVEL_TONE: Record<Level, string> = {
   beginner: 'text-success',
@@ -58,11 +84,15 @@ export function ProblemList({
   const [track, setTrack] = useState<ProblemTrack | 'all'>(defaultTrack)
   const [level, setLevel] = useState<Level | 'all'>('all')
   const [status, setStatus] = useState<'all' | 'todo' | 'solved'>('all')
+  const [studyId, setStudyId] = useState<string | null>(null)
   const [query, setQuery] = useState('')
+
+  const activeStudy = STUDY_LISTS.find((s) => s.id === studyId)
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     return problems.filter((p) => {
+      if (activeStudy && !(activeStudy.slugs as readonly string[]).includes(p.slug)) return false
       if (track !== 'all' && p.track !== track) return false
       if (level !== 'all' && p.level !== level) return false
       const solved = Boolean(progress.problems[p.progressKey])
@@ -71,15 +101,58 @@ export function ProblemList({
       if (q && !`${p.title} ${p.topic} ${TRACK_TEXT[p.track]}`.toLowerCase().includes(q)) return false
       return true
     })
-  }, [problems, track, level, status, query, progress.problems])
+  }, [problems, track, level, status, query, progress.problems, activeStudy])
 
   const solvedCount = problems.filter((p) => progress.problems[p.progressKey]).length
 
   return (
     <div>
+      <section aria-label="Curated study lists" className="mb-8">
+        <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+          <Layers className="size-4" aria-hidden="true" /> Curated study sets
+        </h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {STUDY_LISTS.map((list) => {
+            const listRows = problems.filter((p) => (list.slugs as readonly string[]).includes(p.slug))
+            const listDone = listRows.filter((p) => progress.problems[p.progressKey]).length
+            const selected = studyId === list.id
+            return (
+              <button
+                key={list.id}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setStudyId((cur) => (cur === list.id ? null : list.id))}
+                className={cn(
+                  'rounded-2xl border p-4 text-left transition',
+                  selected ? 'border-python bg-python/10 shadow-sm' : 'border-border bg-card hover:bg-muted',
+                )}
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-semibold">{list.title}</span>
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                    {listDone}/{listRows.length}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">{list.blurb}</p>
+                <ProgressBar value={listDone} total={listRows.length || 1} tone="bg-python" className="mt-3" />
+              </button>
+            )
+          })}
+        </div>
+      </section>
+
       <p className="text-sm text-muted-foreground tabular-nums">
         {solvedCount} of {problems.length} solved
+        {activeStudy && (
+          <>
+            {' · '}Filtering by <span className="font-medium text-foreground">{activeStudy.title}</span>{' '}
+            <button type="button" onClick={() => setStudyId(null)} className="underline">
+              clear
+            </button>
+          </>
+        )}
       </p>
+
       <div className="mt-4 space-y-3">
         <div className="relative max-w-sm">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />

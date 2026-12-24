@@ -1,4 +1,7 @@
-import type { ReactNode } from 'react'
+'use client'
+
+import { useState, type ReactNode } from 'react'
+import { Check, Copy } from 'lucide-react'
 
 const PY_KEYWORDS = new Set(
   'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case'.split(
@@ -17,7 +20,7 @@ const CPP_KEYWORDS = new Set(
   ),
 )
 const CPP_TYPES = new Set(
-  'std string vector map unordered_map set unordered_set stack queue deque priority_queue pair array tuple unique_ptr shared_ptr weak_ptr make_unique make_shared function cout cin cerr endl ostream istream fstream ifstream ofstream size_t exception runtime_error sort reverse lower_bound upper_bound binary_search count_if min max swap'.split(
+  'std string vector map unordered_map set unordered_set stack queue deque priority_queue pair array tuple unique_ptr shared_ptr weak_ptr make_unique make_shared function cout cin cerr endl ostream istream fstream ifstream ofstream size_t exception runtime_error sort reverse lower_bound upper_bound binary_search count_if min max swap thread mutex lock_guard'.split(
     ' ',
   ),
 )
@@ -69,12 +72,31 @@ function highlightCpp(code: string): ReactNode[] {
 }
 
 export function StaticCode({ code, language }: { code: string; language: string }) {
+  const [copied, setCopied] = useState(false)
   const lang = language.toLowerCase()
   const isPython = lang === 'py' || lang === 'python'
   const isCpp = lang === 'cpp' || lang === 'c++' || lang === 'cc' || lang === 'c'
+
+  function copy() {
+    navigator.clipboard?.writeText(code)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
+
   return (
-    <pre className="not-prose my-4 overflow-x-auto rounded-xl border border-border bg-code px-4 py-3.5 font-mono text-[0.8125rem] leading-relaxed text-code-foreground shadow-sm">
-      <code>{isPython ? highlightPython(code) : isCpp ? highlightCpp(code) : code}</code>
-    </pre>
+    <div className="not-prose group relative my-4">
+      <button
+        type="button"
+        onClick={copy}
+        aria-label="Copy code snippet"
+        className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md border border-white/15 bg-black/40 px-2 py-1 font-mono text-[0.7rem] text-white/75 opacity-80 transition hover:bg-black/60 hover:text-white group-hover:opacity-100"
+      >
+        {copied ? <Check className="size-3 text-emerald-400" /> : <Copy className="size-3" />}
+        {copied ? 'Copied' : 'Copy'}
+      </button>
+      <pre className="overflow-x-auto rounded-xl border border-border bg-code px-4 py-3.5 pr-20 font-mono text-[0.8125rem] leading-relaxed text-code-foreground shadow-sm">
+        <code>{isPython ? highlightPython(code) : isCpp ? highlightCpp(code) : code}</code>
+      </pre>
+    </div>
   )
 }

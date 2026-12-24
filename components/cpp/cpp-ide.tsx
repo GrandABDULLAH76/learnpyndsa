@@ -1,11 +1,12 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
-import { Check, Copy, Loader2, Play, RotateCcw, Sparkles } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Check, Copy, Loader2, Play, RotateCcw, Share2, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { runCpp } from '@/lib/cpp-runtime'
 import { saveDraft, useProgress } from '@/lib/progress'
+import { decodeShare, encodeShare } from '@/lib/share'
 
 const CodeEditor = dynamic(() => import('@/components/learn/code-editor'), {
   ssr: false,
@@ -26,6 +27,7 @@ export function CppIde({
   onCode,
   draftKey,
   showStdin = true,
+  shareable = false,
   minHeight = '260px',
   maxHeight = '520px',
   filename = 'main.cpp',
@@ -34,6 +36,7 @@ export function CppIde({
   onCode?: (code: string) => void
   draftKey?: string
   showStdin?: boolean
+  shareable?: boolean
   minHeight?: string
   maxHeight?: string
   filename?: string
@@ -44,6 +47,15 @@ export function CppIde({
   const [result, setResult] = useState<{ ok: boolean; stdout: string; error: string; ms: number } | null>(null)
   const [busy, setBusy] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [shared, setShared] = useState(false)
+
+  useEffect(() => {
+    if (!shareable) return
+    const snippet = decodeShare(window.location.hash)
+    if (snippet && snippet.lang === 'cpp') {
+      setEdited(snippet.code)
+    }
+  }, [shareable])
 
   const code = edited ?? (draftKey ? progress.drafts[draftKey] : undefined) ?? initial
   const dirty = code !== initial
@@ -68,6 +80,14 @@ export function CppIde({
     setTimeout(() => setCopied(false), 1500)
   }
 
+  function share() {
+    const hash = `share=${encodeShare({ lang: 'cpp', code })}`
+    navigator.clipboard?.writeText(`${window.location.origin}/playground#${hash}`)
+    window.history.replaceState(null, '', `#${hash}`)
+    setShared(true)
+    setTimeout(() => setShared(false), 1800)
+  }
+
   const outputText = result ? [result.stdout, result.error].filter(Boolean).join('\n') : ''
   const ask = (question: string) =>
     window.dispatchEvent(new CustomEvent('ask-ai', { detail: { question, code, output: outputText } }))
@@ -78,6 +98,18 @@ export function CppIde({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-1.5">
           <span className="font-mono text-xs text-white/60">{filename} · C++20</span>
           <div className="flex flex-wrap items-center gap-1.5">
+            {shareable && (
+              <Button
+                variant="ghost"
+                size="xs"
+                className="text-white/70 hover:bg-white/10 hover:text-white"
+                onClick={share}
+                aria-label="Share C++ code link"
+              >
+                {shared ? <Check className="text-emerald-400" /> : <Share2 />}
+                {shared ? 'Link copied' : 'Share'}
+              </Button>
+            )}
             <Button
               variant="ghost"
               size="xs"

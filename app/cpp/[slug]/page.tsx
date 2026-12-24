@@ -5,6 +5,7 @@ import { Markdown } from '@/components/learn/markdown'
 import { Quiz } from '@/components/learn/quiz'
 import { CompleteButton } from '@/components/learn/complete-button'
 import { LessonSidebar } from '@/components/learn/lesson-sidebar'
+import { LessonKeyboardNav } from '@/components/learn/lesson-keyboard-nav'
 import { CppIde } from '@/components/cpp/cpp-ide'
 import { VisitTracker } from '@/components/site/visit-tracker'
 import { CPP_LESSONS, getCppGroups } from '@/lib/cpp-lessons'
@@ -37,6 +38,10 @@ export default async function CppLessonPage({ params }: { params: Promise<{ slug
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
       <VisitTracker href={`/cpp/${slug}`} title={lesson.title} track="cpp" />
+      <LessonKeyboardNav
+        prevHref={prev ? `/cpp/${prev.slug}` : undefined}
+        nextHref={next ? `/cpp/${next.slug}` : undefined}
+      />
       <aside className="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-2">
         <details className="rounded-xl border border-border bg-card p-3 lg:hidden">
           <summary className="cursor-pointer text-sm font-medium">All C++ lessons</summary>

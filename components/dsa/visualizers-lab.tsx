@@ -5,13 +5,24 @@ import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { BfsDfsVisualizer } from './bfs-dfs-visualizer'
 import { BinarySearchVisualizer } from './binary-search-visualizer'
+import { ComplexityLab } from './complexity-lab'
 import { DpVisualizer } from './dp-visualizer'
+import { HeapVisualizer } from './heap-visualizer'
 import { SlidingWindowVisualizer } from './sliding-window-visualizer'
 import { SortingVisualizer } from './sorting-visualizer'
 import { StackQueueVisualizer } from './stack-queue-visualizer'
+import { TreeVisualizer } from './tree-visualizer'
 import { TwoPointersVisualizer } from './two-pointers-visualizer'
 
 const ITEMS = [
+  {
+    id: 'big-o',
+    title: 'Big-O benchmark',
+    category: 'Complexity',
+    summary: 'Measure O(n²) vs O(n) live in Python as input size n scales.',
+    lesson: '/learn/dsa/big-o-notation',
+    render: () => <ComplexityLab />,
+  },
   {
     id: 'sorting',
     title: 'Sorting algorithms',
@@ -51,6 +62,22 @@ const ITEMS = [
     summary: 'Push, pop, enqueue, and dequeue interactively to compare LIFO and FIFO behavior.',
     lesson: '/learn/dsa/stacks-and-queues',
     render: () => <StackQueueVisualizer />,
+  },
+  {
+    id: 'trees',
+    title: 'BST traversals',
+    category: 'Trees',
+    summary: 'Compare Inorder, Preorder, Postorder, and Level-order traversals on a Binary Search Tree.',
+    lesson: '/learn/dsa/trees-and-traversals',
+    render: () => <TreeVisualizer />,
+  },
+  {
+    id: 'heaps',
+    title: 'Min-Heap',
+    category: 'Heaps',
+    summary: 'Push values and extract the minimum while watching the tree and backing array update together.',
+    lesson: '/learn/dsa/heaps-and-priority-queues',
+    render: () => <HeapVisualizer />,
   },
   {
     id: 'bfs-dfs',

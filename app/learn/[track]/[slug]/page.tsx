@@ -12,6 +12,7 @@ import { Markdown } from '@/components/learn/markdown'
 import { Quiz } from '@/components/learn/quiz'
 import { CompleteButton } from '@/components/learn/complete-button'
 import { LessonSidebar } from '@/components/learn/lesson-sidebar'
+import { LessonKeyboardNav } from '@/components/learn/lesson-keyboard-nav'
 
 export function generateStaticParams() {
   return getLessons().map((l) => ({ track: l.track, slug: l.slug }))
@@ -44,6 +45,10 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
       <VisitTracker href={`/learn/${track}/${slug}`} title={lesson.title} track={track} />
+      <LessonKeyboardNav
+        prevHref={prev ? `/learn/${track}/${prev.slug}` : undefined}
+        nextHref={next ? `/learn/${track}/${next.slug}` : undefined}
+      />
       <aside className="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-2">
         <details className="rounded-xl border border-border bg-card p-3 lg:hidden">
           <summary className="cursor-pointer text-sm font-medium">All {TRACK_LABEL[track]} lessons</summary>

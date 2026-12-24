@@ -772,6 +772,200 @@ Pair lambdas with \`<algorithm>\` (\`sort\`, \`count_if\`, \`find_if\`, \`lower_
       },
     ],
   },
+  {
+    slug: 'move-semantics',
+    level: 'advanced',
+    module: 'Modern C++ Mastery',
+    title: 'Move semantics & std::move',
+    text: 'Transfer ownership of buffers instead of copying them with rvalue references and std::move.',
+    minutes: 10,
+    code: `#include <iostream>
+#include <string>
+#include <utility>
+#include <vector>
+using namespace std;
+
+int main() {
+    string big = "A very long string buffer";
+    vector<string> log;
+
+    log.push_back(std::move(big)); // transfers ownership in O(1)
+    cout << "log[0]: " << log[0] << "\\n";
+    cout << "big is now empty? " << (big.empty() ? "yes" : "no") << "\\n";
+    return 0;
+}
+`,
+    content: `Copying a large \`vector\` or \`string\` allocates new heap memory and copies every element. **Moving** steals the internal pointer in **O(1)** time and leaves the source object in a valid, empty-like state.
+
+- **\`std::move(x)\`** does not move anything by itself — it casts \`x\` to an **rvalue reference (\`T&&\`)** so the move constructor or move assignment operator is selected.
+- Never read a moved-from variable's value afterwards (only reassign or let it go out of scope).
+- Return values from functions are moved (or elided via RVO) automatically — **do not** write \`return std::move(local);\`.`,
+    quiz: [
+      {
+        q: 'What does `std::move(x)` actually do?',
+        options: ['Copies x to the heap', 'Casts x to an rvalue so it can be moved from', 'Deletes x immediately'],
+        answer: 1,
+        explain: 'std::move is a cast to T&& that enables move constructors/assignment instead of copying.',
+      },
+      {
+        q: 'Should you write `return std::move(localVar);` when returning a local variable?',
+        options: ['Yes, always', 'No — it can block Return Value Optimization (RVO)', 'Only for ints'],
+        answer: 1,
+        explain: 'The compiler automatically applies copy elision or moves local return values.',
+      },
+    ],
+  },
+  {
+    slug: 'ranges',
+    level: 'advanced',
+    module: 'Modern C++ Mastery',
+    title: 'C++20 Ranges & Views',
+    text: 'Compose lazy, readable data pipelines with <ranges> and std::views.',
+    minutes: 9,
+    code: `#include <algorithm>
+#include <iostream>
+#include <ranges>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8};
+
+    auto pipeline = nums
+        | views::filter([](int x) { return x % 2 == 0; })
+        | views::transform([](int x) { return x * x; })
+        | views::take(3);
+
+    cout << "First 3 squared evens: ";
+    for (int x : pipeline) cout << x << " ";
+    cout << "\\n";
+
+    ranges::sort(nums, greater{});
+    cout << "Largest: " << nums.front() << "\\n";
+    return 0;
+}
+`,
+    content: `C++20 \`<ranges>\` lets you pass containers directly (no \`.begin(), .end()\` boilerplate!) and chain **lazy views** with \`|\`:
+- \`views::filter(pred)\` keeps matching elements
+- \`views::transform(fn)\` maps each element
+- \`views::take(n)\` stops after \`n\` elements
+
+Because views are **lazy**, nothing is allocated and only the elements you iterate over are computed — just like Python generators!`,
+    quiz: [
+      {
+        q: 'When do `std::views` pipelines compute their elements?',
+        options: ['Lazily as you iterate over them', 'At compile time only', 'By allocating a new vector at each | step'],
+        answer: 0,
+        explain: 'Range views are lazy and allocate zero intermediate vectors.',
+      },
+      {
+        q: 'How does `std::ranges::sort(v)` improve on `std::sort`?',
+        options: ['It accepts the container directly without v.begin(), v.end()', 'It runs in O(n)', 'It only sorts strings'],
+        answer: 0,
+        explain: 'Range algorithms accept any range directly, reducing iterator pair typos.',
+      },
+    ],
+  },
+  {
+    slug: 'bit-manipulation',
+    level: 'advanced',
+    module: 'Modern C++ Mastery',
+    title: 'Bit manipulation & bitmasks',
+    text: 'Use &, |, ^, <<, >> and <bit> utilities for fast flags, subsets, and XOR tricks.',
+    minutes: 10,
+    code: `#include <bit>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> nums = {4, 1, 2, 1, 2};
+    int single = 0;
+    for (int x : nums) single ^= x; // pairs cancel out: x ^ x == 0
+    cout << "Single number: " << single << "\\n";
+
+    unsigned int mask = 0b10110u;
+    cout << "Set bits (popcount): " << popcount(mask) << "\\n";
+    cout << "Is 16 a power of 2? " << (has_single_bit(16u) ? "yes" : "no") << "\\n";
+    return 0;
+}
+`,
+    content: `Bitwise operations run in a single CPU cycle:
+- \`x & 1\` checks if \`x\` is odd.
+- \`x << k\` multiplies by $2^k$; \`x >> k\` divides by $2^k$.
+- \`x ^ x == 0\` and \`x ^ 0 == x\` — the secret behind finding the unique element in O(1) space.
+- C++20 \`<bit>\` adds portable \`std::popcount(x)\` (count 1-bits) and \`std::has_single_bit(x)\` (power of 2 check).`,
+    quiz: [
+      {
+        q: 'What is `a ^ a` for any integer `a`?',
+        options: ['1', '0', '2 * a'],
+        answer: 1,
+        explain: 'XORing any value with itself cancels every bit to 0.',
+      },
+      {
+        q: 'Which C++20 `<bit>` function counts the number of 1-bits in an unsigned integer?',
+        options: ['popcount', 'bit_length', 'count_ones'],
+        answer: 0,
+        explain: 'std::popcount(x) returns the population count (number of set bits).',
+      },
+    ],
+  },
+  {
+    slug: 'concurrency',
+    level: 'advanced',
+    module: 'Modern C++ Mastery',
+    title: 'Threads & mutexes',
+    text: 'Run work concurrently with std::thread and protect shared state using std::mutex and lock_guard.',
+    minutes: 10,
+    code: `#include <iostream>
+#include <mutex>
+#include <thread>
+#include <vector>
+using namespace std;
+
+int main() {
+    int counter = 0;
+    mutex mtx;
+
+    auto worker = [&](int times) {
+        for (int i = 0; i < times; i++) {
+            lock_guard<mutex> lock(mtx);
+            counter++;
+        }
+    };
+
+    thread t1(worker, 500);
+    thread t2(worker, 500);
+    t1.join();
+    t2.join();
+
+    cout << "Safe final counter: " << counter << "\\n";
+    return 0;
+}
+`,
+    content: `Unlike Python's GIL for CPU-bound threads, C++ \`std::thread\` maps directly to OS threads that run truly in parallel on multiple cores.
+
+## Avoiding data races
+If two threads modify the same variable simultaneously without synchronization, that's **undefined behavior** (a data race).
+- Wrap shared state mutations with \`std::mutex\` + \`std::lock_guard<mutex>\` (RAII automatically unlocks even if an exception is thrown!).
+- Always call \`.join()\` (or use C++20 \`std::jthread\`) before a thread object is destroyed.
+
+*(Note: browser WASM sandboxes run single-threaded, so try this snippet locally with \`g++ -std=c++20 -pthread\` if you want multi-core timing!)*`,
+    quiz: [
+      {
+        q: 'Why use `std::lock_guard<mutex>` instead of calling `mtx.lock()` and `mtx.unlock()` manually?',
+        options: ['It automatically unlocks when leaving scope (RAII)', 'It makes threads 10x faster', 'It replaces join()'],
+        answer: 0,
+        explain: 'lock_guard guarantees the mutex is released on every return path or exception.',
+      },
+      {
+        q: 'What happens if two threads write to the same `int` without synchronization?',
+        options: ['It automatically queues them', 'Undefined behavior (data race)', 'Compile error'],
+        answer: 1,
+        explain: 'Unsynchronized concurrent writes cause a data race, which is undefined behavior in C++.',
+      },
+    ],
+  },
 ]
 
 export function getCppGroups() {

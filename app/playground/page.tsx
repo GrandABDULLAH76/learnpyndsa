@@ -18,7 +18,7 @@ export default function PlaygroundPage() {
       <div className="mt-8">
         <LanguageSwitch
           hideLabel
-          cppView={<CppIde draftKey="playground-cpp" minHeight="360px" maxHeight="640px" />}
+          cppView={<CppIde draftKey="playground-cpp" shareable minHeight="360px" maxHeight="640px" />}
         >
           <Playground />
         </LanguageSwitch>

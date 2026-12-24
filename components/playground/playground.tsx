@@ -1,10 +1,11 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
-import { Loader2, Play, Sparkles } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Check, Loader2, Play, Share2, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { preloadPython, runPython } from '@/lib/python-runtime'
+import { decodeShare, encodeShare } from '@/lib/share'
 
 const CodeEditor = dynamic(() => import('@/components/learn/code-editor'), {
   ssr: false,
@@ -23,12 +24,28 @@ export function Playground() {
   const [stdin, setStdin] = useState('Ada')
   const [out, setOut] = useState<{ stdout: string; error: string } | null>(null)
   const [running, setRunning] = useState(false)
+  const [shared, setShared] = useState(false)
+
+  useEffect(() => {
+    const snippet = decodeShare(window.location.hash)
+    if (snippet && snippet.lang === 'python') {
+      setCode(snippet.code)
+    }
+  }, [])
 
   async function run() {
     setRunning(true)
     const result = await runPython(code, stdin)
     setOut({ stdout: result.stdout, error: result.error })
     setRunning(false)
+  }
+
+  function share() {
+    const url = `${window.location.origin}/playground#share=${encodeShare({ lang: 'python', code })}`
+    navigator.clipboard?.writeText(url)
+    window.history.replaceState(null, '', `#share=${encodeShare({ lang: 'python', code })}`)
+    setShared(true)
+    setTimeout(() => setShared(false), 1800)
   }
 
   function ask(question: string) {
@@ -40,19 +57,30 @@ export function Playground() {
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
         <div className="overflow-hidden rounded-xl border border-border bg-code text-code-foreground shadow-sm">
-          <div className="flex items-center justify-between border-b border-white/10 px-3 py-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-1.5">
             <span className="font-mono text-xs text-white/50">main.py · Python 3</span>
-            <Button
-              size="xs"
-              className="bg-emerald-400 text-emerald-950 hover:bg-emerald-300"
-              onClick={run}
-              onPointerEnter={preloadPython}
-              onFocus={preloadPython}
-              disabled={running}
-            >
-              {running ? <Loader2 className="animate-spin" /> : <Play />}
-              {running ? 'Running' : 'Run'}
-            </Button>
+            <div className="flex items-center gap-1.5">
+              <Button
+                variant="ghost"
+                size="xs"
+                className="text-white/75 hover:bg-white/10 hover:text-white"
+                onClick={share}
+              >
+                {shared ? <Check className="text-emerald-400" /> : <Share2 />}
+                {shared ? 'Link copied' : 'Share'}
+              </Button>
+              <Button
+                size="xs"
+                className="bg-emerald-400 text-emerald-950 hover:bg-emerald-300"
+                onClick={run}
+                onPointerEnter={preloadPython}
+                onFocus={preloadPython}
+                disabled={running}
+              >
+                {running ? <Loader2 className="animate-spin" /> : <Play />}
+                {running ? 'Running' : 'Run'}
+              </Button>
+            </div>
           </div>
           <CodeEditor language="python" value={code} onChange={setCode} onRun={run} minHeight="360px" maxHeight="640px" label="Python playground editor" />
         </div>

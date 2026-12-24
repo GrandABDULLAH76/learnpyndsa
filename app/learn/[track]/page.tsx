@@ -23,11 +23,14 @@ const COPY: Record<Track, { title: string; blurb: string; accent: string }> = {
 }
 
 const VIZ_LINKS = [
+  ['Big-O benchmark', 'big-o'],
   ['Sorting', 'sorting'],
   ['Binary search', 'binary-search'],
   ['Two pointers', 'two-pointers'],
   ['Sliding window', 'sliding-window'],
   ['Stacks & queues', 'stacks-queues'],
+  ['Trees', 'trees'],
+  ['Min-Heap', 'heaps'],
   ['BFS / DFS', 'bfs-dfs'],
   ['DP table', 'dp'],
 ]
@@ -70,7 +73,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
               </span>
               <div>
                 <h2 className="font-semibold">Interactive Visualizers</h2>
-                <p className="text-sm text-muted-foreground">Step through 7 core algorithms and data structures live.</p>
+                <p className="text-sm text-muted-foreground">Step through 10 core algorithms, structures, and live benchmarks.</p>
               </div>
             </div>
             <Link

@@ -37,7 +37,7 @@ export default function DsaVisualizersPage() {
 
       <div className="min-w-0">
         <header className="mb-10">
-          <p className="font-mono text-sm text-dsa">Interactive Lab · 7 visualizers</p>
+          <p className="font-mono text-sm text-dsa">Interactive Lab · 10 visualizers</p>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">DSA Visualizers</h1>
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground text-pretty">
             See every core algorithm and data structure move step by step. Play, pause, or step forward alongside the lessons.

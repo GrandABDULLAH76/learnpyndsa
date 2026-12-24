@@ -6,6 +6,7 @@ import { Download, Upload } from 'lucide-react'
 import { CPP_PROBLEMS } from '@/lib/cpp-problems'
 import { CPP_LESSONS } from '@/lib/cpp-lessons'
 import { ProgressBar } from '@/components/learn/progress-bar'
+import { DailyReview } from '@/components/progress/daily-review'
 import { Button } from '@/components/ui/button'
 import { exportProgress, importProgress, resetProgress, streak, useProgress } from '@/lib/progress'
 
@@ -96,6 +97,8 @@ export function ProgressDashboard({ totals }: { totals: Totals }) {
           </li>
         ))}
       </ul>
+
+      <DailyReview />
 
       <h2 className="mt-10 text-xl font-semibold">Achievements</h2>
       <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">

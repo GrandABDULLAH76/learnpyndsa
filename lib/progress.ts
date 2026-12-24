@@ -17,6 +17,7 @@ export interface Progress {
   projects: Record<string, true>
   drafts: Record<string, string>
   days: string[]
+  solvedAt?: Record<string, number>
   lastVisited?: LastVisited
 }
 
@@ -82,11 +83,17 @@ export function streak(days: string[]) {
 export function setDone(kind: ProgressKind, slug: string, done: boolean) {
   const current = read()
   const bucket = { ...current[kind] }
-  if (done) bucket[slug] = true
-  else delete bucket[slug]
+  const solvedAt = { ...(current.solvedAt ?? {}) }
+  if (done) {
+    bucket[slug] = true
+    solvedAt[`${kind}:${slug}`] = Date.now()
+  } else {
+    delete bucket[slug]
+    delete solvedAt[`${kind}:${slug}`]
+  }
   const today = dayKey(new Date())
   const days = done && !current.days.includes(today) ? [...current.days, today] : current.days
-  write({ ...current, [kind]: bucket, days })
+  write({ ...current, [kind]: bucket, solvedAt, days })
 }
 
 export function saveDraft(slug: string, code: string) {

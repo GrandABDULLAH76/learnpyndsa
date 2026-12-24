@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { getProblem, getProblems } from '@/lib/content'
+import { DSA_CPP_VARIANTS } from '@/lib/dsa-cpp-problems'
 import { LEVEL_LABEL } from '@/lib/types'
 import { Markdown } from '@/components/learn/markdown'
 import { ProblemWorkspace } from '@/components/practice/problem-workspace'
@@ -50,6 +51,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
           unordered: problem.unordered,
         }}
         description={<Markdown>{problem.description}</Markdown>}
+        cppVariant={DSA_CPP_VARIANTS[slug]}
       />
       <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-border pt-6 text-sm">
         {problem.lesson ? (

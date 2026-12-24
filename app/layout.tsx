@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   description:
     'A free learning path for Python, C++ and Data Structures & Algorithms with interactive lessons, visualizers, an in-browser code runner, practice problems, projects and a roadmap. No signup.',
   generator: 'v0.app',
+  manifest: '/manifest.webmanifest',
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
