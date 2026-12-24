@@ -22,6 +22,7 @@ export async function POST(req: Request) {
       }),
     })
     const d = await res.json()
+    if (!res.ok) return Response.json({ answer: `Gemini error ${res.status}: ${d.error?.message}` })
     const answer = d.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('')
     return Response.json({ answer: answer || 'The assistant could not answer. Try again later.' })
   } catch {
