@@ -198,7 +198,7 @@ export function CppProblemWorkspace({ problem }: { problem: CppProblem }) {
             </p>
           )}
           {running && !results && (
-            <p className="text-sm text-muted-foreground">Compiling with Clang WASM (first run downloads the compiler once)…</p>
+            <p className="text-sm text-muted-foreground">Compiling &amp; running tests with GCC C++20…</p>
           )}
           {results && (
             <div>

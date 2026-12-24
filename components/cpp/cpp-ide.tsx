@@ -156,7 +156,7 @@ export function CppIde({
         {(result || busy) && (
           <div className="border-t border-white/10 bg-black/30 px-4 py-3 font-mono text-[0.8125rem] leading-relaxed" aria-live="polite">
             {busy && !result && (
-              <p className="text-white/60">Compiling with Clang WASM (first run downloads the compiler once)…</p>
+              <p className="text-white/60">Compiling &amp; running with GCC C++20…</p>
             )}
             {result && (
               <>

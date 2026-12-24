@@ -1,24 +1,30 @@
 export type CppResult = { ok: boolean; stdout: string; error: string }
-let worker: Worker | null = null
+
 let queue: Promise<unknown> = Promise.resolve()
 
-function once(code: string, stdin: string) {
-  return new Promise<CppResult>((resolve) => {
-    const w = (worker ??= new Worker('/cpp-worker.js', { type: 'module' }))
-    const stop = (error: string) => { w.terminate(); worker = null; clearTimeout(timer); resolve({ ok: false, stdout: '', error }) }
-    let timer = setTimeout(() => stop('Compiler took too long. Check your connection and retry.'), 120000)
-    w.onerror = () => stop('Could not load the C++ compiler.')
-    w.onmessage = ({ data }) => {
-      clearTimeout(timer)
-      if (data.type === 'running') timer = setTimeout(() => stop('Time limit (8s). Infinite loop?'), 8000)
-      else resolve(data)
+async function execute(code: string, stdin: string): Promise<CppResult> {
+  try {
+    const res = await fetch('/api/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code, stdin }),
+    })
+    const data = (await res.json()) as Partial<CppResult> & { output?: string }
+    if (typeof data.ok === 'boolean') {
+      return {
+        ok: data.ok,
+        stdout: data.stdout ?? '',
+        error: data.error ?? '',
+      }
     }
-    w.postMessage({ code, stdin })
-  })
+    return { ok: res.ok, stdout: data.output ?? '', error: '' }
+  } catch {
+    return { ok: false, stdout: '', error: 'Could not reach the C++ compiler. Check your connection and retry.' }
+  }
 }
 
-export function runCpp(code: string, stdin = '') {
-  const next = queue.then(() => once(code, stdin))
+export function runCpp(code: string, stdin = ''): Promise<CppResult> {
+  const next = queue.then(() => execute(code, stdin))
   queue = next
   return next
 }
