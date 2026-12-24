@@ -116,24 +116,24 @@ export default function CheatsheetsPage() {
           </section>
         ))}
       </div>
-      <section className="mt-12 rounded-3xl border border-border bg-python/10 p-6">
-        <h2 className="text-2xl font-semibold">C++ cheatsheet</h2>
+      <section className="mt-12 rounded-3xl border border-cpp/30 bg-cpp/5 p-6">
+        <h2 className="text-2xl font-semibold">C++20 cheatsheet</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="min-w-0 rounded-xl border border-border bg-card p-4">
-            <h3 className="font-semibold">Basics</h3>
-            <pre className="mt-2 overflow-x-auto text-sm">{"#include <iostream>\nusing namespace std;\nint x = 5;\ncin >> x;\ncout << x << endl;"}</pre>
+            <h3 className="font-semibold">Basics & I/O</h3>
+            <StaticCode language="cpp" code={`#include <iostream>\nusing namespace std;\n\nint x = 5;\ncin >> x;\ncout << x << "\\n";`} />
           </div>
           <div className="min-w-0 rounded-xl border border-border bg-card p-4">
             <h3 className="font-semibold">Control flow</h3>
-            <pre className="mt-2 overflow-x-auto text-sm">{"if (x > 0) { } else { }\nfor (int i = 0; i < 5; i++) { }\nwhile (x > 0) x--;"}</pre>
+            <StaticCode language="cpp" code={`if (x > 0) { /* ... */ } else { /* ... */ }\nfor (int i = 0; i < n; i++) { /* ... */ }\nfor (const auto& v : items) { /* ... */ }\nwhile (x > 0) x--;`} />
           </div>
           <div className="min-w-0 rounded-xl border border-border bg-card p-4">
-            <h3 className="font-semibold">Containers</h3>
-            <pre className="mt-2 overflow-x-auto text-sm">{"vector<int> v = {1, 2};\nv.push_back(3);\nmap<string, int> m;\nset<int> s;\nstack<int> st;\nqueue<int> q;"}</pre>
+            <h3 className="font-semibold">STL Containers</h3>
+            <StaticCode language="cpp" code={`vector<int> v = {1, 2}; v.push_back(3);\nunordered_map<string, int> freq;\nunordered_set<int> seen;\nmap<int, int> ordered;\nstack<int> st; queue<int> q;\npriority_queue<int> maxHeap;`} />
           </div>
           <div className="min-w-0 rounded-xl border border-border bg-card p-4">
             <h3 className="font-semibold">Algorithms</h3>
-            <pre className="mt-2 overflow-x-auto text-sm">{"sort(v.begin(), v.end());\nreverse(v.begin(), v.end());\nbinary_search(v.begin(), v.end(), 2);"}</pre>
+            <StaticCode language="cpp" code={`sort(v.begin(), v.end());\nreverse(v.begin(), v.end());\nauto it = lower_bound(v.begin(), v.end(), x);\nbinary_search(v.begin(), v.end(), 2);\nint sum = accumulate(v.begin(), v.end(), 0);`} />
           </div>
         </div>
       </section>

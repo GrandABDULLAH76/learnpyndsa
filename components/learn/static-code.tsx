@@ -1,23 +1,35 @@
 import type { ReactNode } from 'react'
 
-const KEYWORDS = new Set(
+const PY_KEYWORDS = new Set(
   'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case'.split(
     ' ',
   ),
 )
-const BUILTINS = new Set(
+const PY_BUILTINS = new Set(
   'print len range int str float bool list dict set tuple sum min max sorted enumerate zip map filter abs any all type isinstance input open reversed round super self cls'.split(
     ' ',
   ),
 )
 
-const TOKEN = /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|f?"(?:\\.|[^"\\\n])*"|f?'(?:\\.|[^'\\\n])*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g
+const CPP_KEYWORDS = new Set(
+  'alignas alignof and auto bool break case catch char class const constexpr continue decltype default delete do double else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept nullptr operator override private protected public register return short signed sizeof static static_assert struct switch template this throw true try typedef typename union unsigned using virtual void volatile while'.split(
+    ' ',
+  ),
+)
+const CPP_TYPES = new Set(
+  'std string vector map unordered_map set unordered_set stack queue deque priority_queue pair array tuple unique_ptr shared_ptr weak_ptr make_unique make_shared function cout cin cerr endl ostream istream fstream ifstream ofstream size_t exception runtime_error sort reverse lower_bound upper_bound binary_search count_if min max swap'.split(
+    ' ',
+  ),
+)
 
-function highlight(code: string): ReactNode[] {
+const PY_TOKEN = /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|f?"(?:\\.|[^"\\\n])*"|f?'(?:\\.|[^'\\\n])*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g
+const CPP_TOKEN = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(\s*#(?:include|define|ifdef|ifndef|endif|pragma)[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\b\d+(?:\.\d+)?[uUlLfF]?\b)|([A-Za-z_]\w*)/g
+
+function highlightPython(code: string): ReactNode[] {
   const out: ReactNode[] = []
   let last = 0
   let key = 0
-  for (const m of code.matchAll(TOKEN)) {
+  for (const m of code.matchAll(PY_TOKEN)) {
     const index = m.index ?? 0
     if (index > last) out.push(code.slice(last, index))
     const [text, comment, string, number, word] = m
@@ -25,17 +37,31 @@ function highlight(code: string): ReactNode[] {
     if (comment) cls = 'text-slate-400 italic'
     else if (string) cls = 'text-lime-300'
     else if (number) cls = 'text-amber-300'
-    else if (word && KEYWORDS.has(word)) cls = 'text-fuchsia-300'
-    else if (word && BUILTINS.has(word)) cls = 'text-sky-300'
-    out.push(
-      cls ? (
-        <span key={key++} className={cls}>
-          {text}
-        </span>
-      ) : (
-        text
-      ),
-    )
+    else if (word && PY_KEYWORDS.has(word)) cls = 'text-fuchsia-300'
+    else if (word && PY_BUILTINS.has(word)) cls = 'text-sky-300'
+    out.push(cls ? <span key={key++} className={cls}>{text}</span> : text)
+    last = index + text.length
+  }
+  if (last < code.length) out.push(code.slice(last))
+  return out
+}
+
+function highlightCpp(code: string): ReactNode[] {
+  const out: ReactNode[] = []
+  let last = 0
+  let key = 0
+  for (const m of code.matchAll(CPP_TOKEN)) {
+    const index = m.index ?? 0
+    if (index > last) out.push(code.slice(last, index))
+    const [text, comment, preproc, string, number, word] = m
+    let cls = ''
+    if (comment) cls = 'text-slate-400 italic'
+    else if (preproc) cls = 'text-cyan-300'
+    else if (string) cls = 'text-lime-300'
+    else if (number) cls = 'text-amber-300'
+    else if (word && CPP_KEYWORDS.has(word)) cls = 'text-fuchsia-300'
+    else if (word && CPP_TYPES.has(word)) cls = 'text-sky-300'
+    out.push(cls ? <span key={key++} className={cls}>{text}</span> : text)
     last = index + text.length
   }
   if (last < code.length) out.push(code.slice(last))
@@ -43,10 +69,12 @@ function highlight(code: string): ReactNode[] {
 }
 
 export function StaticCode({ code, language }: { code: string; language: string }) {
-  const isPython = language === 'py' || language === 'python'
+  const lang = language.toLowerCase()
+  const isPython = lang === 'py' || lang === 'python'
+  const isCpp = lang === 'cpp' || lang === 'c++' || lang === 'cc' || lang === 'c'
   return (
-    <pre className="not-prose my-6 overflow-x-auto rounded-xl border border-border bg-code px-4 py-3.5 font-mono text-[0.8125rem] leading-relaxed text-code-foreground shadow-sm">
-      <code>{isPython ? highlight(code) : code}</code>
+    <pre className="not-prose my-4 overflow-x-auto rounded-xl border border-border bg-code px-4 py-3.5 font-mono text-[0.8125rem] leading-relaxed text-code-foreground shadow-sm">
+      <code>{isPython ? highlightPython(code) : isCpp ? highlightCpp(code) : code}</code>
     </pre>
   )
 }

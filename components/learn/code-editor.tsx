@@ -2,18 +2,20 @@
 
 import CodeMirror from '@uiw/react-codemirror'
 import { python } from '@codemirror/lang-python'
+import { cpp } from '@codemirror/lang-cpp'
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language'
 import { EditorView, keymap } from '@codemirror/view'
 import { Prec } from '@codemirror/state'
 import { tags as t } from '@lezer/highlight'
 
 const highlight = HighlightStyle.define([
-  { tag: [t.keyword, t.operatorKeyword, t.controlKeyword, t.definitionKeyword], color: '#f0a3ff' },
-  { tag: [t.string, t.special(t.string)], color: '#a5e08a' },
-  { tag: t.comment, color: '#7d8aa3', fontStyle: 'italic' },
-  { tag: [t.number, t.bool, t.null], color: '#ffc27a' },
+  { tag: [t.keyword, t.operatorKeyword, t.controlKeyword, t.definitionKeyword, t.modifier], color: '#f0a3ff' },
+  { tag: [t.string, t.special(t.string), t.character], color: '#a5e08a' },
+  { tag: [t.comment, t.lineComment, t.blockComment], color: '#7d8aa3', fontStyle: 'italic' },
+  { tag: [t.number, t.bool, t.null, t.integer, t.float], color: '#ffc27a' },
   { tag: [t.function(t.variableName), t.function(t.propertyName)], color: '#7cc4ff' },
-  { tag: [t.definition(t.variableName), t.className], color: '#ffe08a' },
+  { tag: [t.definition(t.variableName), t.className, t.typeName, t.namespace], color: '#ffe08a' },
+  { tag: [t.processingInstruction, t.macroName, t.meta], color: '#7ee7e7' },
   { tag: [t.self, t.atom], color: '#ff9e9e' },
   { tag: t.operator, color: '#c7d0e0' },
 ])
@@ -45,7 +47,8 @@ export default function CodeEditor({
   readOnly = false,
   minHeight = '80px',
   maxHeight,
-  label = 'Python code editor',
+  language = 'python',
+  label,
 }: {
   value: string
   onChange?: (value: string) => void
@@ -53,6 +56,7 @@ export default function CodeEditor({
   readOnly?: boolean
   minHeight?: string
   maxHeight?: string
+  language?: 'python' | 'cpp'
   label?: string
 }) {
   const runKeymap = Prec.highest(
@@ -67,6 +71,8 @@ export default function CodeEditor({
     ]),
   )
 
+  const langExt = language === 'cpp' ? cpp() : python()
+
   return (
     <CodeMirror
       value={value}
@@ -76,7 +82,7 @@ export default function CodeEditor({
       theme="none"
       minHeight={minHeight}
       maxHeight={maxHeight}
-      aria-label={label}
+      aria-label={label ?? (language === 'cpp' ? 'C++ code editor' : 'Python code editor')}
       basicSetup={{
         lineNumbers: true,
         foldGutter: false,
@@ -87,7 +93,7 @@ export default function CodeEditor({
         bracketMatching: true,
         closeBrackets: true,
       }}
-      extensions={[python(), syntaxHighlighting(highlight), theme, runKeymap]}
+      extensions={[langExt, syntaxHighlighting(highlight), theme, runKeymap]}
     />
   )
 }

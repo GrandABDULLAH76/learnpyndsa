@@ -1,4 +1,6 @@
 import { LanguageSwitch } from '@/components/cpp/language-switch'
+import { DsaVisualizer } from '@/components/dsa/dsa-visualizer'
+import { VisitTracker } from '@/components/site/visit-tracker'
 import { CPP_EXAMPLES } from '@/lib/cpp-examples'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -41,6 +43,7 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
 
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <VisitTracker href={`/learn/${track}/${slug}`} title={lesson.title} track={track} />
       <aside className="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-2">
         <details className="rounded-xl border border-border bg-card p-3 lg:hidden">
           <summary className="cursor-pointer text-sm font-medium">All {TRACK_LABEL[track]} lessons</summary>
@@ -67,6 +70,8 @@ export default async function LessonPage({ params }: { params: Promise<{ track: 
             <Clock className="size-4" aria-hidden="true" /> {lesson.minutes} minute read. Edit any example and press Run (or Ctrl/Cmd + Enter).
           </p>
         </header>
+
+        {track === 'dsa' && <DsaVisualizer slug={slug} />}
 
         {track === 'dsa' && CPP_EXAMPLES[slug] ? (
           <LanguageSwitch key={slug} code={CPP_EXAMPLES[slug]}>

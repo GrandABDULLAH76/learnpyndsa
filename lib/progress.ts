@@ -4,12 +4,20 @@ import { useSyncExternalStore } from 'react'
 
 export type ProgressKind = 'lessons' | 'problems' | 'projects'
 
+export interface LastVisited {
+  href: string
+  title: string
+  track: 'python' | 'dsa' | 'cpp' | 'practice' | 'projects'
+  at: number
+}
+
 export interface Progress {
   lessons: Record<string, true>
   problems: Record<string, true>
   projects: Record<string, true>
   drafts: Record<string, string>
   days: string[]
+  lastVisited?: LastVisited
 }
 
 const KEY = 'pydsa-progress-v1'
@@ -83,7 +91,38 @@ export function setDone(kind: ProgressKind, slug: string, done: boolean) {
 
 export function saveDraft(slug: string, code: string) {
   const current = read()
+  if (current.drafts[slug] === code) return
   write({ ...current, drafts: { ...current.drafts, [slug]: code } })
+}
+
+export function recordVisit(visit: Omit<LastVisited, 'at'>) {
+  if (typeof window === 'undefined') return
+  const current = read()
+  if (current.lastVisited?.href === visit.href) return
+  write({ ...current, lastVisited: { ...visit, at: Date.now() } })
+}
+
+export function exportProgress(): string {
+  return JSON.stringify(read(), null, 2)
+}
+
+export function importProgress(raw: string): { ok: boolean; error?: string } {
+  try {
+    const parsed = JSON.parse(raw) as Partial<Progress>
+    if (!parsed || typeof parsed !== 'object') return { ok: false, error: 'Invalid backup file.' }
+    const next: Progress = {
+      lessons: parsed.lessons && typeof parsed.lessons === 'object' ? parsed.lessons : {},
+      problems: parsed.problems && typeof parsed.problems === 'object' ? parsed.problems : {},
+      projects: parsed.projects && typeof parsed.projects === 'object' ? parsed.projects : {},
+      drafts: parsed.drafts && typeof parsed.drafts === 'object' ? parsed.drafts : {},
+      days: Array.isArray(parsed.days) ? parsed.days.filter((d): d is string => typeof d === 'string') : [],
+      lastVisited: parsed.lastVisited,
+    }
+    write(next)
+    return { ok: true }
+  } catch {
+    return { ok: false, error: 'Could not parse JSON file.' }
+  }
 }
 
 export function resetProgress() {

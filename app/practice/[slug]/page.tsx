@@ -6,6 +6,7 @@ import { getProblem, getProblems } from '@/lib/content'
 import { LEVEL_LABEL } from '@/lib/types'
 import { Markdown } from '@/components/learn/markdown'
 import { ProblemWorkspace } from '@/components/practice/problem-workspace'
+import { VisitTracker } from '@/components/site/visit-tracker'
 
 export function generateStaticParams() {
   return getProblems().map((p) => ({ slug: p.slug }))
@@ -28,6 +29,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <VisitTracker href={`/practice/${slug}`} title={problem.title} track="practice" />
       <Link href="/practice" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-3.5" /> All problems
       </Link>

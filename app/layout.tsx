@@ -1,9 +1,13 @@
 import { ChatWidget } from '@/components/site/chat-widget'
+import { SearchDialog, type SearchItem } from '@/components/site/search-dialog'
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Header } from '@/components/site/header'
 import { Footer } from '@/components/site/footer'
+import { getLessons, getProblems, getProjects } from '@/lib/content'
+import { CPP_LESSONS } from '@/lib/cpp-lessons'
+import { CPP_PROBLEMS } from '@/lib/cpp-problems'
 import './globals.css'
 
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
@@ -12,11 +16,11 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 export const metadata: Metadata = {
   metadataBase: new URL('https://v0-learnpy.vercel.app'),
   title: {
-    default: 'Forge: Learn Python & DSA free, beginner to expert',
+    default: 'Forge: Learn Python, C++ & DSA free, beginner to advanced',
     template: '%s | Forge',
   },
   description:
-    'A free learning path for Python, C++ and Data Structures & Algorithms with interactive lessons, an in-browser code runner, practice problems, projects and a roadmap. No signup.',
+    'A free learning path for Python, C++ and Data Structures & Algorithms with interactive lessons, visualizers, an in-browser code runner, practice problems, projects and a roadmap. No signup.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -37,6 +41,45 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const searchItems: SearchItem[] = [
+    ...getLessons('python').map((l) => ({
+      title: l.title,
+      href: `/learn/python/${l.slug}`,
+      kind: 'Python',
+      detail: `${l.module} · ${l.summary}`,
+    })),
+    ...getLessons('dsa').map((l) => ({
+      title: l.title,
+      href: `/learn/dsa/${l.slug}`,
+      kind: 'DSA',
+      detail: `${l.module} · ${l.summary}`,
+    })),
+    ...CPP_LESSONS.map((l) => ({
+      title: l.title,
+      href: `/cpp/${l.slug}`,
+      kind: 'C++',
+      detail: `${l.module} · ${l.text}`,
+    })),
+    ...getProblems().map((p) => ({
+      title: p.title,
+      href: `/practice/${p.slug}`,
+      kind: 'Practice',
+      detail: `${p.track.toUpperCase()} · ${p.topic} · ${p.level}`,
+    })),
+    ...CPP_PROBLEMS.map((p) => ({
+      title: `${p.title} (C++)`,
+      href: '/cpp/practice',
+      kind: 'C++ Practice',
+      detail: `${p.topic} · ${p.level}`,
+    })),
+    ...getProjects().map((p) => ({
+      title: p.title,
+      href: `/projects/${p.slug}`,
+      kind: 'Project',
+      detail: p.summary,
+    })),
+  ]
+
   return (
     <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="min-h-dvh antialiased">
@@ -51,6 +94,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        <SearchDialog items={searchItems} />
         <ChatWidget />
       </body>
     </html>

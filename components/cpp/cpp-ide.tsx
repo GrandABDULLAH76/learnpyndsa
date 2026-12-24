@@ -1,43 +1,167 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { useState } from 'react'
+import { Check, Copy, Loader2, Play, RotateCcw, Sparkles } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { runCpp } from '@/lib/cpp-runtime'
+import { saveDraft, useProgress } from '@/lib/progress'
 
-const START = '#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello";\n}\n'
-const box = 'w-full rounded-xl border border-border p-3 font-mono text-sm'
-const btn = 'rounded-lg border border-border px-4 py-2 text-sm font-medium disabled:opacity-50'
+const CodeEditor = dynamic(() => import('@/components/learn/code-editor'), {
+  ssr: false,
+  loading: () => <div className="min-h-[260px] animate-pulse bg-code" aria-hidden="true" />,
+})
 
-export function CppIde({ initial = START, onCode }: { initial?: string; onCode?: (code: string) => void }) {
-  const [code, setCode] = useState(initial)
+const START = `#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello, C++!" << endl;
+    return 0;
+}
+`
+
+export function CppIde({
+  initial = START,
+  onCode,
+  draftKey,
+  showStdin = true,
+  minHeight = '260px',
+  maxHeight = '520px',
+  filename = 'main.cpp',
+}: {
+  initial?: string
+  onCode?: (code: string) => void
+  draftKey?: string
+  showStdin?: boolean
+  minHeight?: string
+  maxHeight?: string
+  filename?: string
+}) {
+  const progress = useProgress()
+  const [edited, setEdited] = useState<string | null>(null)
   const [stdin, setStdin] = useState('')
-  const [output, setOutput] = useState('')
+  const [result, setResult] = useState<{ ok: boolean; stdout: string; error: string; ms: number } | null>(null)
   const [busy, setBusy] = useState(false)
-  const change = (v: string) => { setCode(v); onCode?.(v) }
+  const [copied, setCopied] = useState(false)
+
+  const code = edited ?? (draftKey ? progress.drafts[draftKey] : undefined) ?? initial
+  const dirty = code !== initial
+
+  const change = (v: string) => {
+    setEdited(v)
+    if (draftKey) saveDraft(draftKey, v)
+    onCode?.(v)
+  }
 
   async function run() {
     setBusy(true)
+    const t0 = performance.now()
     const r = await runCpp(code, stdin)
-    setOutput([r.stdout, r.error].filter(Boolean).join('\n') || '(no output)')
+    setResult({ ok: r.ok, stdout: r.stdout, error: r.error, ms: Math.round(performance.now() - t0) })
     setBusy(false)
   }
-  const ask = (question: string) => window.dispatchEvent(new CustomEvent('ask-ai', { detail: { question, code, output } }))
+
+  function copy() {
+    navigator.clipboard?.writeText(code)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
+
+  const outputText = result ? [result.stdout, result.error].filter(Boolean).join('\n') : ''
+  const ask = (question: string) =>
+    window.dispatchEvent(new CustomEvent('ask-ai', { detail: { question, code, output: outputText } }))
 
   return (
     <div className="space-y-3">
-      <textarea aria-label="C++ code (Tab indents, Escape leaves)" spellCheck={false} rows={14} value={code} onChange={(e) => change(e.target.value)}
-        onKeyDown={(e) => {
-          const t = e.currentTarget
-          if (e.key === 'Escape') t.blur()
-          if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); t.setRangeText('    ', t.selectionStart, t.selectionEnd, 'end'); change(t.value) }
-          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !busy) run()
-        }}
-        className={`${box} bg-code leading-6 text-code-foreground`} />
-      <textarea aria-label="Program input" placeholder="Input for cin (optional)" rows={2} value={stdin} onChange={(e) => setStdin(e.target.value)} className={`${box} bg-card`} />
-      <div className="flex flex-wrap gap-2">
-        <button type="button" disabled={busy} onClick={run} className={`${btn} bg-primary text-primary-foreground`}>{busy ? 'Compiling… (first run downloads the compiler)' : 'Run C++'}</button>
-        {['Explain this code', 'Find the bug', 'Give me a hint'].map((q) => <button key={q} type="button" className={btn} onClick={() => ask(q)}>{q}</button>)}
+      <div className="overflow-hidden rounded-xl border border-border bg-code text-code-foreground shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-1.5">
+          <span className="font-mono text-xs text-white/60">{filename} · C++20</span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Button
+              variant="ghost"
+              size="xs"
+              className="text-white/70 hover:bg-white/10 hover:text-white"
+              onClick={copy}
+              aria-label="Copy C++ code"
+            >
+              {copied ? <Check className="text-emerald-400" /> : <Copy />}
+              {copied ? 'Copied' : 'Copy'}
+            </Button>
+            {dirty && (
+              <Button
+                variant="ghost"
+                size="xs"
+                className="text-white/70 hover:bg-white/10 hover:text-white"
+                onClick={() => {
+                  change(initial)
+                  setResult(null)
+                }}
+              >
+                <RotateCcw /> Reset
+              </Button>
+            )}
+            <Button
+              size="xs"
+              className="bg-emerald-400 text-emerald-950 hover:bg-emerald-300"
+              onClick={run}
+              disabled={busy}
+            >
+              {busy ? <Loader2 className="animate-spin" /> : <Play />}
+              {busy ? 'Compiling…' : 'Run C++'}
+            </Button>
+          </div>
+        </div>
+        <CodeEditor
+          language="cpp"
+          value={code}
+          onChange={change}
+          onRun={run}
+          minHeight={minHeight}
+          maxHeight={maxHeight}
+          label="C++ code editor"
+        />
+        {(result || busy) && (
+          <div className="border-t border-white/10 bg-black/30 px-4 py-3 font-mono text-[0.8125rem] leading-relaxed" aria-live="polite">
+            {busy && !result && (
+              <p className="text-white/60">Compiling with Clang WASM (first run downloads the compiler once)…</p>
+            )}
+            {result && (
+              <>
+                <div className="mb-1.5 flex items-center justify-between text-[0.7rem] uppercase tracking-wider text-white/40">
+                  <span>{result.ok ? 'Output' : 'Error'}</span>
+                  <span>{result.ms} ms</span>
+                </div>
+                {result.stdout && <pre className="whitespace-pre-wrap break-words">{result.stdout}</pre>}
+                {result.error && <pre className="whitespace-pre-wrap break-words text-red-300">{result.error}</pre>}
+                {!result.stdout && !result.error && <p className="text-white/50">Ran with no output. Use cout to print values.</p>}
+              </>
+            )}
+          </div>
+        )}
       </div>
-      {output && <pre aria-live="polite" className={`${box} overflow-x-auto bg-card`}>{output}</pre>}
+
+      {showStdin && (
+        <div>
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">Program input (for cin)</label>
+          <textarea
+            aria-label="Program input for cin"
+            placeholder="Optional input values separated by spaces or newlines"
+            rows={2}
+            value={stdin}
+            onChange={(e) => setStdin(e.target.value)}
+            className="w-full rounded-lg border border-border bg-card p-2.5 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          />
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center gap-2">
+        {['Explain this code', 'Find the bug', 'Give me a hint'].map((q) => (
+          <Button key={q} variant="outline" size="xs" onClick={() => ask(q)}>
+            <Sparkles className="text-cpp" /> {q}
+          </Button>
+        ))}
+      </div>
     </div>
   )
 }

@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { useState, type ReactNode } from 'react'
-import { Check, Lightbulb, Loader2, Play, RotateCcw, X } from 'lucide-react'
+import { Check, Lightbulb, Loader2, Play, RotateCcw, Sparkles, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { runTests, preloadPython, type TestRun } from '@/lib/python-runtime'
 import { saveDraft, setDone, useProgress } from '@/lib/progress'
@@ -72,6 +72,24 @@ export function ProblemWorkspace({
                 {showSolution ? 'Hide solution' : 'Reveal solution'}
               </Button>
             )}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                const failed = run?.fatal ?? run?.results.filter((r) => !r.ok).map((r) => `${r.args}: got ${r.error || r.got}, expected ${r.expected}`).join('\n') ?? ''
+                window.dispatchEvent(
+                  new CustomEvent('ask-ai', {
+                    detail: {
+                      question: failed ? 'Help me debug why these tests failed (give me a hint first).' : 'Give me a subtle hint to solve this problem.',
+                      code,
+                      output: failed,
+                    },
+                  }),
+                )
+              }}
+            >
+              <Sparkles className="text-cpp" /> Ask AI tutor
+            </Button>
           </div>
           {showSolution && (
             <div>
@@ -137,9 +155,8 @@ export function ProblemWorkspace({
                 {run.results.map((r, i) => (
                   <li
                     key={i}
-                    className={`rounded-lg border px-3.5 py-2.5 font-mono text-[0.8125rem] ${
-                      r.ok ? 'border-success/40 bg-success/5' : 'border-destructive/40 bg-destructive/5'
-                    }`}
+                    className={`rounded-lg border px-3.5 py-2.5 font-mono text-[0.8125rem] ${r.ok ? 'border-success/40 bg-success/5' : 'border-destructive/40 bg-destructive/5'
+                      }`}
                   >
                     <p className="flex items-start gap-2">
                       {r.ok ? <Check className="mt-0.5 size-4 shrink-0 text-success" /> : <X className="mt-0.5 size-4 shrink-0 text-destructive" />}
