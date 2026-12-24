@@ -1,20 +1,11 @@
 import { ContinueCard } from '@/components/site/continue-card'
+import { HeroShowcase } from '@/components/site/hero-showcase'
 import { PythonTips } from '@/components/site/python-tips'
 import Link from 'next/link'
 import { ArrowRight, BookOpen, Code2, Dumbbell, Hammer, LineChart, ShieldCheck } from 'lucide-react'
 import { getLessons, getProblems, getProjects } from '@/lib/content'
 import { CPP_LESSONS } from '@/lib/cpp-lessons'
 import { CPP_PROBLEMS } from '@/lib/cpp-problems'
-import { StaticCode } from '@/components/learn/static-code'
-
-const DEMO_PY = `def two_sum(nums, target):
-    seen = {}
-    for i, n in enumerate(nums):
-        if target - n in seen:
-            return [seen[target - n], i]
-        seen[n] = i
-
-print(two_sum([2, 7, 11, 15], 9))  # [0, 1]`
 
 export default function HomePage() {
   const python = getLessons('python').length
@@ -69,56 +60,34 @@ export default function HomePage() {
         <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-32 size-[30rem] rounded-full bg-python/20 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-10 size-[28rem] rounded-full bg-cpp/20 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -right-24 size-[28rem] rounded-full bg-dsa/20 blur-3xl" />
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-          <div className="min-w-0">
-            <p className="inline-block rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium">
-              ✨ Free · No signup · Runs in your browser
-            </p>
-            <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-6xl">
-              Learn <span className="text-python">Python</span>, <span className="text-cpp">C++</span> and <span className="text-dsa">DSA</span> by writing code.
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-              One unified path from beginner to advanced — short lessons, live visualizers, instant problem judging, and a built-in AI tutor.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/learn/python"
-                className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 font-semibold text-primary-foreground shadow-lg transition hover:-translate-y-0.5"
-              >
-                Start learning <ArrowRight className="size-4" />
-              </Link>
-              <Link
-                href="/playground"
-                className="inline-flex h-12 items-center gap-2 rounded-xl border border-border bg-card px-6 font-semibold transition hover:-translate-y-0.5"
-              >
-                <Code2 className="size-4" /> Open Playground
-              </Link>
-            </div>
-            <dl className="mt-10 flex flex-wrap gap-8">
-              {[
-                [totalLessons, 'Lessons (Py · C++ · DSA)'],
-                [totalProblems, 'Practice problems'],
-                [projects, 'Guided projects'],
-              ].map(([n, label]) => (
-                <div key={String(label)} className="flex flex-col-reverse">
-                  <dt className="text-sm text-muted-foreground">{label}</dt>
-                  <dd className="text-3xl font-bold tabular-nums">{n}</dd>
-                </div>
-              ))}
-            </dl>
+        <HeroShowcase>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/learn/python"
+              className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 font-semibold text-primary-foreground shadow-lg transition hover:-translate-y-0.5"
+            >
+              Start learning <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              href="/playground"
+              className="inline-flex h-12 items-center gap-2 rounded-xl border border-border bg-card px-6 font-semibold transition hover:-translate-y-0.5"
+            >
+              <Code2 className="size-4" /> Open Playground
+            </Link>
           </div>
-          <div className="min-w-0 rounded-2xl border border-border bg-card p-3 shadow-2xl lg:rotate-1">
-            <div className="mb-2 flex items-center justify-between px-1">
-              <div className="flex gap-1.5" aria-hidden="true">
-                <span className="size-3 rounded-full bg-destructive" />
-                <span className="size-3 rounded-full bg-dsa" />
-                <span className="size-3 rounded-full bg-success" />
+          <dl className="mt-10 flex flex-wrap gap-8">
+            {[
+              [totalLessons, 'Lessons (Py · C++ · DSA)'],
+              [totalProblems, 'Practice problems'],
+              [projects, 'Guided projects'],
+            ].map(([n, label]) => (
+              <div key={String(label)} className="flex flex-col-reverse">
+                <dt className="text-sm text-muted-foreground">{label}</dt>
+                <dd className="text-3xl font-bold tabular-nums">{n}</dd>
               </div>
-              <span className="font-mono text-xs text-muted-foreground">two_sum.py · O(n)</span>
-            </div>
-            <StaticCode code={DEMO_PY} language="python" />
-          </div>
-        </div>
+            ))}
+          </dl>
+        </HeroShowcase>
       </section>
 
       <ContinueCard />

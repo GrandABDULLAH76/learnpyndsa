@@ -246,8 +246,8 @@
 }
 
 main h1 {
-  background: linear-gradient(90deg, var(--python), var(--dsa), var(--python)) 0 100% / 200% 0.12em no-repeat;
-  padding-bottom: 0.15em;
+  background: linear-gradient(90deg, var(--python), var(--cpp), var(--dsa), var(--python)) 0 100% / 200% 0.08em no-repeat;
+  padding-bottom: 0.14em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
