@@ -5,7 +5,7 @@ import { useState, type ReactNode } from 'react'
 import { Check, Lightbulb, Loader2, Play, RotateCcw, Sparkles, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CppProblemWorkspace } from '@/components/cpp/cpp-problem-workspace'
-import { runTests, preloadPython, type TestRun } from '@/lib/python-runtime'
+import { runPython, runTests, preloadPython, type TestRun } from '@/lib/python-runtime'
 import { saveDraft, setDone, useProgress } from '@/lib/progress'
 import type { CppProblem } from '@/lib/cpp-problems'
 import type { Problem } from '@/lib/types'
@@ -31,6 +31,9 @@ export function ProblemWorkspace({
   const [running, setRunning] = useState(false)
   const [hintCount, setHintCount] = useState(0)
   const [showSolution, setShowSolution] = useState(false)
+  const [customArgs, setCustomArgs] = useState(problem.tests[0]?.args ?? '')
+  const [customOut, setCustomOut] = useState<{ stdout: string; error: string } | null>(null)
+  const [customRunning, setCustomRunning] = useState(false)
 
   const code = edited ?? progress.drafts[problem.slug] ?? problem.starter
   const solved = Boolean(progress.problems[problem.slug])
@@ -49,6 +52,14 @@ export function ProblemWorkspace({
     if (!result.fatal && result.results.length > 0 && result.results.every((r) => r.ok)) {
       setDone('problems', problem.slug, true)
     }
+  }
+
+  async function runCustom() {
+    setCustomRunning(true)
+    const script = `${code}\nprint(repr(${problem.fn}(${customArgs})))`
+    const res = await runPython(script)
+    setCustomOut({ stdout: res.stdout, error: res.error })
+    setCustomRunning(false)
   }
 
   const switcher = cppVariant && (
@@ -175,6 +186,31 @@ export function ProblemWorkspace({
             </div>
             <CodeEditor value={code} onChange={update} onRun={submit} minHeight="320px" maxHeight="520px" label="Your solution" />
           </div>
+
+          <details className="rounded-xl border border-border bg-card p-3.5 text-sm">
+            <summary className="cursor-pointer font-medium">Try custom input</summary>
+            <div className="mt-3 space-y-2.5">
+              <label className="block text-xs text-muted-foreground">
+                Arguments passed to <code className="font-mono">{problem.fn}(...)</code>
+              </label>
+              <div className="flex gap-2">
+                <input
+                  value={customArgs}
+                  onChange={(e) => setCustomArgs(e.target.value)}
+                  placeholder={problem.tests[0]?.args ?? ''}
+                  className="min-w-0 flex-1 rounded-lg border border-border bg-background px-3 py-1.5 font-mono text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+                <Button size="sm" variant="outline" onClick={runCustom} onPointerEnter={preloadPython} disabled={customRunning}>
+                  {customRunning ? <Loader2 className="animate-spin" /> : <Play />} Run
+                </Button>
+              </div>
+              {customOut && (
+                <pre className={`whitespace-pre-wrap break-words rounded-lg p-2.5 font-mono text-xs ${customOut.error ? 'bg-destructive/10 text-destructive' : 'bg-muted'}`}>
+                  {customOut.error || customOut.stdout || '(no output)'}
+                </pre>
+              )}
+            </div>
+          </details>
 
           <div aria-live="polite">
             {solved && !run && (

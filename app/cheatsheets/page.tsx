@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { StaticCode } from '@/components/learn/static-code'
+import { RosettaStone } from '@/components/site/rosetta-stone'
 
 export const metadata: Metadata = {
   title: 'Cheatsheets',
@@ -157,7 +158,10 @@ export default function CheatsheetsPage() {
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
       <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Cheatsheets</h1>
       <p className="mt-4 text-lg leading-relaxed text-muted-foreground text-pretty">Quick reminders. Use them to jog your memory, not to replace understanding.</p>
-      <div className="mt-10 space-y-12">
+      <div className="mt-10">
+        <RosettaStone />
+      </div>
+      <div className="mt-12 space-y-12">
         {SHEETS.map((s) => (
           <section key={s.title} aria-labelledby={s.title.replace(/\s+/g, '-')}>
             <h2 id={s.title.replace(/\s+/g, '-')} className="text-2xl font-semibold tracking-tight">

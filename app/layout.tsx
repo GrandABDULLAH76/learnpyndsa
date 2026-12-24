@@ -62,6 +62,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       detail: `${l.module} · ${l.text}`,
     })),
     {
+      title: 'Mock Quiz Simulator',
+      href: '/quiz',
+      kind: 'Quiz',
+      detail: '10-question randomized self-test across Python, C++20, and DSA',
+    },
+    {
       title: 'DSA Visualizers Lab',
       href: '/learn/dsa/visualizers',
       kind: 'Visualizer',

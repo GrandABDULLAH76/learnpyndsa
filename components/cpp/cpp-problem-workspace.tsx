@@ -30,6 +30,9 @@ export function CppProblemWorkspace({ problem }: { problem: CppProblem }) {
   const [running, setRunning] = useState(false)
   const [hintCount, setHintCount] = useState(0)
   const [showSolution, setShowSolution] = useState(false)
+  const [customStdin, setCustomStdin] = useState(problem.tests[0]?.input ?? '')
+  const [customOut, setCustomOut] = useState<{ stdout: string; error: string } | null>(null)
+  const [customRunning, setCustomRunning] = useState(false)
 
   const code = edited ?? progress.drafts[draftKey] ?? problem.starter
   const solved = Boolean(progress.problems[`cpp/${problem.slug}`])
@@ -61,6 +64,13 @@ export function CppProblemWorkspace({ problem }: { problem: CppProblem }) {
     if (allOk && out.length === problem.tests.length) {
       setDone('problems', `cpp/${problem.slug}`, true)
     }
+  }
+
+  async function runCustom() {
+    setCustomRunning(true)
+    const r = await runCpp(code, customStdin)
+    setCustomOut({ stdout: r.stdout, error: r.error })
+    setCustomRunning(false)
   }
 
   return (
@@ -159,6 +169,27 @@ export function CppProblemWorkspace({ problem }: { problem: CppProblem }) {
           </div>
           <CodeEditor language="cpp" value={code} onChange={update} onRun={submit} minHeight="320px" maxHeight="520px" label="Your C++ solution" />
         </div>
+
+        <details className="rounded-xl border border-border bg-card p-3.5 text-sm">
+          <summary className="cursor-pointer font-medium">Try custom input (cin)</summary>
+          <div className="mt-3 space-y-2.5">
+            <textarea
+              rows={2}
+              value={customStdin}
+              onChange={(e) => setCustomStdin(e.target.value)}
+              placeholder="Space or newline separated input for cin"
+              className="w-full rounded-lg border border-border bg-background p-2.5 font-mono text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
+            <Button size="sm" variant="outline" onClick={runCustom} disabled={customRunning}>
+              {customRunning ? <Loader2 className="animate-spin" /> : <Play />} Run custom input
+            </Button>
+            {customOut && (
+              <pre className={`whitespace-pre-wrap break-words rounded-lg p-2.5 font-mono text-xs ${customOut.error ? 'bg-destructive/10 text-destructive' : 'bg-muted'}`}>
+                {[customOut.stdout, customOut.error].filter(Boolean).join('\n') || '(no output)'}
+              </pre>
+            )}
+          </div>
+        </details>
 
         <div aria-live="polite">
           {solved && !results && (

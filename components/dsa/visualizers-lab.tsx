@@ -6,8 +6,11 @@ import { ArrowRight } from 'lucide-react'
 import { BfsDfsVisualizer } from './bfs-dfs-visualizer'
 import { BinarySearchVisualizer } from './binary-search-visualizer'
 import { ComplexityLab } from './complexity-lab'
+import { DijkstraVisualizer } from './dijkstra-visualizer'
 import { DpVisualizer } from './dp-visualizer'
 import { HeapVisualizer } from './heap-visualizer'
+import { LinkedListVisualizer } from './linked-list-visualizer'
+import { RecursionVisualizer } from './recursion-visualizer'
 import { SlidingWindowVisualizer } from './sliding-window-visualizer'
 import { SortingVisualizer } from './sorting-visualizer'
 import { StackQueueVisualizer } from './stack-queue-visualizer'
@@ -80,12 +83,36 @@ const ITEMS = [
     render: () => <HeapVisualizer />,
   },
   {
+    id: 'recursion',
+    title: 'Recursion call stack',
+    category: 'Recursion',
+    summary: 'Watch fib(4) push and pop stack frames — and compare naive O(2ⁿ) vs memoization.',
+    lesson: '/learn/dsa/recursion',
+    render: () => <RecursionVisualizer />,
+  },
+  {
+    id: 'linked-list',
+    title: 'Linked list reversal',
+    category: 'Structures',
+    summary: 'Flip next pointers in place one node at a time in O(1) extra space.',
+    lesson: '/learn/dsa/linked-lists',
+    render: () => <LinkedListVisualizer />,
+  },
+  {
     id: 'bfs-dfs',
     title: 'BFS vs DFS',
     category: 'Graphs',
     summary: 'Toggle between queue-based BFS and stack-based DFS on a graph with live frontier state.',
     lesson: '/learn/dsa/graphs-bfs-dfs',
     render: () => <BfsDfsVisualizer />,
+  },
+  {
+    id: 'dijkstra',
+    title: 'Dijkstra shortest path',
+    category: 'Graphs',
+    summary: 'Watch weighted edge relaxation find the shortest distance from node 0.',
+    lesson: '/learn/dsa/graph-algorithms',
+    render: () => <DijkstraVisualizer />,
   },
   {
     id: 'dp',

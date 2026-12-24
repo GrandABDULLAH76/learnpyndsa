@@ -12,7 +12,7 @@ export function Footer() {
           </p>
         </div>
         <FooterColumn title="Learn" links={[['Python course', '/learn/python'], ['DSA course', '/learn/dsa'], ['C++ course', '/cpp'], ['Roadmap', '/roadmap']]} />
-        <FooterColumn title="Practice" links={[['Problems', '/practice'], ['Projects', '/projects'], ['Playground', '/playground']]} />
+        <FooterColumn title="Practice" links={[['Problems', '/practice'], ['Projects', '/projects'], ['Playground', '/playground'], ['Mock Quiz', '/quiz']]} />
         <FooterColumn title="Reference" links={[['Cheatsheets', '/cheatsheets'], ['My progress', '/progress']]} />
       </div>
     </footer>
