@@ -320,4 +320,113 @@ int main() {
     return 0;
 }
 `,
+  'tries': `#include <iostream>
+#include <memory>
+#include <string>
+#include <unordered_map>
+using namespace std;
+
+struct TrieNode {
+    unordered_map<char, unique_ptr<TrieNode>> children;
+    bool isEnd = false;
+};
+
+int main() {
+    auto root = make_unique<TrieNode>();
+    for (const string& w : {"cat", "car", "card"}) {
+        TrieNode* cur = root.get();
+        for (char c : w) {
+            if (!cur->children.contains(c)) cur->children[c] = make_unique<TrieNode>();
+            cur = cur->children[c].get();
+        }
+        cur->isEnd = true;
+    }
+    auto search = [&](const string& w) {
+        TrieNode* cur = root.get();
+        for (char c : w) {
+            if (!cur->children.contains(c)) return false;
+            cur = cur->children[c].get();
+        }
+        return cur->isEnd;
+    };
+    cout << "car: " << search("car") << ", ca: " << search("ca") << "\\n";
+    return 0;
+}
+`,
+  'union-find': `#include <iostream>
+#include <numeric>
+#include <utility>
+#include <vector>
+using namespace std;
+
+struct DSU {
+    vector<int> parent, rank;
+    int components;
+    explicit DSU(int n) : parent(n), rank(n, 0), components(n) {
+        iota(parent.begin(), parent.end(), 0);
+    }
+    int find(int x) { return parent[x] == x ? x : parent[x] = find(parent[x]); }
+    bool unite(int a, int b) {
+        a = find(a); b = find(b);
+        if (a == b) return false;
+        if (rank[a] < rank[b]) swap(a, b);
+        parent[b] = a;
+        if (rank[a] == rank[b]) rank[a]++;
+        components--;
+        return true;
+    }
+};
+
+int main() {
+    DSU dsu(5);
+    dsu.unite(0, 1);
+    dsu.unite(1, 2);
+    dsu.unite(3, 4);
+    cout << "Components: " << dsu.components << "\\n";
+    return 0;
+}
+`,
+  'backtracking': `#include <iostream>
+#include <vector>
+using namespace std;
+
+void subsets(const vector<int>& nums, int start, vector<int>& path) {
+    cout << "[";
+    for (size_t i = 0; i < path.size(); i++) cout << path[i] << (i + 1 < path.size() ? "," : "");
+    cout << "] ";
+    for (int i = start; i < static_cast<int>(nums.size()); i++) {
+        path.push_back(nums[i]);
+        subsets(nums, i + 1, path);
+        path.pop_back();
+    }
+}
+
+int main() {
+    vector<int> nums = {1, 2, 3}, path;
+    subsets(nums, 0, path);
+    cout << "\\n";
+    return 0;
+}
+`,
+  'greedy-algorithms': `#include <algorithm>
+#include <iostream>
+#include <limits>
+#include <utility>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<pair<int, int>> meetings = {{1, 4}, {2, 3}, {3, 5}, {0, 6}, {5, 7}};
+    sort(meetings.begin(), meetings.end(), [](auto a, auto b) { return a.second < b.second; });
+    int count = 0, lastEnd = numeric_limits<int>::min();
+    for (auto [s, e] : meetings) {
+        if (s >= lastEnd) {
+            count++;
+            lastEnd = e;
+        }
+    }
+    cout << "Max non-overlapping meetings: " << count << "\\n";
+    return 0;
+}
+`,
 }

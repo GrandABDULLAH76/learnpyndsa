@@ -46,6 +46,7 @@ export interface Project {
   slug: string
   title: string
   level: Level
+  language?: 'python' | 'cpp'
   summary: string
   skills: string[]
   steps: string[]

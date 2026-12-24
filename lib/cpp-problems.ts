@@ -401,4 +401,149 @@ int main() {
 }
 `,
   },
+  {
+    slug: 'merge-sorted-cpp',
+    title: 'Merge two sorted arrays',
+    level: 'beginner',
+    topic: 'Two Pointers',
+    task: 'Read n and m, then n sorted integers and m sorted integers. Print the merged sorted sequence space-separated.',
+    starter: CPP_STARTER,
+    tests: [
+      { input: '3 3 1 3 5 2 4 6', output: '1 2 3 4 5 6' },
+      { input: '2 2 1 2 2 3', output: '1 2 2 3' },
+      { input: '0 2 5 9', output: '5 9' },
+    ],
+    hints: ['Keep indices `i = 0` and `j = 0` into the two vectors.', 'Always print the smaller element and advance its index.'],
+    solution: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+    vector<int> a(n), b(m);
+    for (int& x : a) cin >> x;
+    for (int& x : b) cin >> x;
+    int i = 0, j = 0;
+    bool first = true;
+    auto emit = [&](int x) { if (!first) cout << " "; first = false; cout << x; };
+    while (i < n && j < m) emit(a[i] <= b[j] ? a[i++] : b[j++]);
+    while (i < n) emit(a[i++]);
+    while (j < m) emit(b[j++]);
+    return 0;
+}
+`,
+  },
+  {
+    slug: 'sliding-window-max-sum',
+    title: 'Max window sum of size k',
+    level: 'intermediate',
+    topic: 'Sliding Window',
+    task: 'Read n and k, then n integers. Print the maximum sum of any contiguous subarray of length k.',
+    starter: CPP_STARTER,
+    tests: [
+      { input: '6 3 2 1 5 1 3 2', output: '9' },
+      { input: '5 2 4 2 1 7 8', output: '15' },
+      { input: '3 3 -1 -2 -3', output: '-6' },
+    ],
+    hints: ['Compute the sum of the first `k` elements first.', 'Slide right: add `v[i]` and subtract `v[i - k]`.'],
+    solution: `#include <algorithm>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    vector<long long> v(n);
+    for (auto& x : v) cin >> x;
+    long long sum = 0;
+    for (int i = 0; i < k; i++) sum += v[i];
+    long long best = sum;
+    for (int i = k; i < n; i++) {
+        sum += v[i] - v[i - k];
+        best = max(best, sum);
+    }
+    cout << best;
+    return 0;
+}
+`,
+  },
+  {
+    slug: 'count-components-cpp',
+    title: 'Connected components',
+    level: 'advanced',
+    topic: 'Union-Find / Graphs',
+    task: 'Read n (nodes 0..n-1) and m (undirected edges), then m pairs (u v). Print the number of connected components.',
+    starter: CPP_STARTER,
+    tests: [
+      { input: '5 3 0 1 1 2 3 4', output: '2' },
+      { input: '4 0', output: '4' },
+      { input: '4 3 0 1 1 2 2 3', output: '1' },
+    ],
+    hints: ['Use a Disjoint Set Union (Union-Find) starting with `components = n`.', 'Decrement `components` each time `unite(u, v)` merges two different roots.'],
+    solution: `#include <iostream>
+#include <numeric>
+#include <vector>
+using namespace std;
+
+struct DSU {
+    vector<int> p;
+    int comps;
+    explicit DSU(int n) : p(n), comps(n) { iota(p.begin(), p.end(), 0); }
+    int find(int x) { return p[x] == x ? x : p[x] = find(p[x]); }
+    void unite(int a, int b) {
+        a = find(a); b = find(b);
+        if (a != b) { p[b] = a; comps--; }
+    }
+};
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+    DSU dsu(n);
+    for (int i = 0; i < m; i++) {
+        int u, v;
+        cin >> u >> v;
+        dsu.unite(u, v);
+    }
+    cout << dsu.comps;
+    return 0;
+}
+`,
+  },
+  {
+    slug: 'lis-cpp',
+    title: 'Longest increasing subsequence',
+    level: 'advanced',
+    topic: 'Dynamic Programming',
+    task: 'Read n, then n integers. Print the length of the longest strictly increasing subsequence.',
+    starter: CPP_STARTER,
+    tests: [
+      { input: '8 10 9 2 5 3 7 101 18', output: '4' },
+      { input: '4 7 7 7 7', output: '1' },
+      { input: '6 0 1 0 3 2 3', output: '4' },
+    ],
+    hints: ['Maintain a `tails` vector and use `lower_bound` for O(n log n)!'],
+    solution: `#include <algorithm>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> tails;
+    for (int i = 0; i < n; i++) {
+        int x;
+        cin >> x;
+        auto it = lower_bound(tails.begin(), tails.end(), x);
+        if (it == tails.end()) tails.push_back(x);
+        else *it = x;
+    }
+    cout << tails.size();
+    return 0;
+}
+`,
+  },
 ]

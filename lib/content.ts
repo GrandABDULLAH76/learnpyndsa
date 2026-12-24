@@ -155,6 +155,7 @@ export function getProjects(): (Project & { body: string })[] {
         slug: slugFromFile(file),
         title: meta.title ?? slugFromFile(file),
         level: (meta.level as Level) ?? 'beginner',
+        language: meta.language === 'cpp' ? 'cpp' : 'python',
         summary: meta.summary ?? '',
         skills: meta.skills ? meta.skills.split(',').map((s) => s.trim()) : [],
         steps: [],
