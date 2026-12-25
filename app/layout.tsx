@@ -68,6 +68,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       detail: '10-question randomized self-test across Python, C++20, and DSA',
     },
     {
+      title: '3D DSA Studio & C++ Tracer',
+      href: '/studio',
+      kind: '3D Studio',
+      detail: 'Interactive Three.js 3D viewport with step-by-step C++ code execution tracing and 31 C++ reference programs',
+    },
+    {
       title: 'DSA Visualizers Lab',
       href: '/learn/dsa/visualizers',
       kind: 'Visualizer',

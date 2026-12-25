@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Box } from 'lucide-react'
 import { getLessons, groupByModule } from '@/lib/content'
 import { LessonSidebar } from '@/components/learn/lesson-sidebar'
 import { VisualizersLab } from '@/components/dsa/visualizers-lab'
@@ -42,6 +42,23 @@ export default function DsaVisualizersPage() {
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground text-pretty">
             See every core algorithm and data structure move step by step. Play, pause, or step forward alongside the lessons.
           </p>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-cpp/30 bg-cpp/10 p-5">
+            <div className="flex items-center gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-cpp text-white">
+                <Box className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-semibold">NEW: 3D DSA Studio &amp; C++ Execution Tracer</p>
+                <p className="text-sm text-muted-foreground">Explore arrays, trees, AVL, heaps, graphs &amp; live C++ step-by-step tracing in 3D.</p>
+              </div>
+            </div>
+            <Link
+              href="/studio"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-cpp px-4 text-sm font-semibold text-white transition hover:opacity-90"
+            >
+              Launch 3D Studio <ArrowRight className="size-4" />
+            </Link>
+          </div>
         </header>
         <VisualizersLab />
       </div>

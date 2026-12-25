@@ -18,7 +18,8 @@ const PRIMARY_NAV = [
 ]
 
 const MORE_NAV = [
-  { href: '/learn/dsa/visualizers', label: 'Visualizers Lab', desc: '13 interactive algorithm demos' },
+  { href: '/studio', label: '3D DSA Studio', desc: 'Interactive 3D viewport & C++ tracer' },
+  { href: '/learn/dsa/visualizers', label: 'Visualizers Lab', desc: '14 interactive algorithm demos' },
   { href: '/quiz', label: 'Mock Quiz', desc: '10-question randomized self-test' },
   { href: '/roadmap', label: 'Roadmap', desc: 'Beginner to advanced study order' },
   { href: '/cheatsheets', label: 'Cheatsheets', desc: 'Python, C++20 & Big-O quick ref' },
