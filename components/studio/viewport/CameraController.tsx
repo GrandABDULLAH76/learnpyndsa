@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ComponentRef } from 'react';
 import { useThree, useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
-import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+type OrbitControlsImpl = ComponentRef<typeof OrbitControls>;
 import { useViewportStore } from '@/lib/studio/state/useViewportStore';
 import { getCameraPoseForPreset } from './cameraPoses';
 import { formatRefLabel } from '@/lib/studio/engine/traceEngine';
