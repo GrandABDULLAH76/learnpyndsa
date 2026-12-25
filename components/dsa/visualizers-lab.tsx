@@ -10,6 +10,7 @@ import { DijkstraVisualizer } from './dijkstra-visualizer'
 import { DpVisualizer } from './dp-visualizer'
 import { HeapVisualizer } from './heap-visualizer'
 import { LinkedListVisualizer } from './linked-list-visualizer'
+import { PrefixSumVisualizer } from './prefix-sum-visualizer'
 import { RecursionVisualizer } from './recursion-visualizer'
 import { SlidingWindowVisualizer } from './sliding-window-visualizer'
 import { SortingVisualizer } from './sorting-visualizer'
@@ -49,6 +50,14 @@ const ITEMS = [
     summary: 'See left and right pointers converge on a target pair sum in a sorted array.',
     lesson: '/learn/dsa/two-pointers',
     render: () => <TwoPointersVisualizer />,
+  },
+  {
+    id: 'prefix-sums',
+    title: 'Prefix sums',
+    category: 'Arrays',
+    summary: 'Precompute running totals and answer any range-sum query in O(1) with a single subtraction.',
+    lesson: '/learn/dsa/prefix-sums',
+    render: () => <PrefixSumVisualizer />,
   },
   {
     id: 'sliding-window',

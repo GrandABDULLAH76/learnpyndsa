@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { StaticCode } from '@/components/learn/static-code'
 import { RosettaStone } from '@/components/site/rosetta-stone'
+import { PrintCheatsheetButton } from '@/components/site/print-button'
 
 export const metadata: Metadata = {
   title: 'Cheatsheets',
@@ -156,8 +157,13 @@ Local choice is provably optimal -> greedy`,
 export default function CheatsheetsPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-      <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Cheatsheets</h1>
-      <p className="mt-4 text-lg leading-relaxed text-muted-foreground text-pretty">Quick reminders. Use them to jog your memory, not to replace understanding.</p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Cheatsheets</h1>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground text-pretty">Quick reminders. Use them to jog your memory, not to replace understanding.</p>
+        </div>
+        <PrintCheatsheetButton />
+      </div>
       <div className="mt-10">
         <RosettaStone />
       </div>

@@ -12,16 +12,76 @@ const CodeEditor = dynamic(() => import('@/components/learn/code-editor'), {
   loading: () => <div className="min-h-[360px] animate-pulse bg-code" aria-hidden="true" />,
 })
 
-const SAMPLE = `name = input("What is your name? ")
+const TEMPLATES = [
+  {
+    label: 'Hello & Input',
+    stdin: 'Ada',
+    code: `name = input("What is your name? ")
 print(f"Hello, {name}!")
 
 squares = [n * n for n in range(1, 6)]
 print("Squares:", squares)
-`
+`,
+  },
+  {
+    label: 'Binary Search',
+    stdin: '',
+    code: `def binary_search(nums, target):
+    lo, hi = 0, len(nums) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] == target:
+            return mid
+        if nums[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+
+print(binary_search([1, 3, 5, 7, 9, 11], 7))
+`,
+  },
+  {
+    label: 'BFS Graph',
+    stdin: '',
+    code: `from collections import deque
+
+graph = {0: [1, 2], 1: [3], 2: [3, 4], 3: [], 4: []}
+q = deque([0])
+seen = {0}
+order = []
+
+while q:
+    u = q.popleft()
+    order.append(u)
+    for v in graph[u]:
+        if v not in seen:
+            seen.add(v)
+            q.append(v)
+
+print("BFS order:", order)
+`,
+  },
+  {
+    label: 'DP Coin Change',
+    stdin: '',
+    code: `def coin_change(coins, amount):
+    dp = [amount + 1] * (amount + 1)
+    dp[0] = 0
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                dp[a] = min(dp[a], dp[a - c] + 1)
+    return dp[amount] if dp[amount] <= amount else -1
+
+print("Min coins:", coin_change([1, 3, 4], 6))
+`,
+  },
+]
 
 export function Playground() {
-  const [code, setCode] = useState(SAMPLE)
-  const [stdin, setStdin] = useState('Ada')
+  const [code, setCode] = useState(TEMPLATES[0].code)
+  const [stdin, setStdin] = useState(TEMPLATES[0].stdin)
   const [out, setOut] = useState<{ stdout: string; error: string } | null>(null)
   const [running, setRunning] = useState(false)
   const [shared, setShared] = useState(false)
@@ -41,9 +101,10 @@ export function Playground() {
   }
 
   function share() {
-    const url = `${window.location.origin}/playground#share=${encodeShare({ lang: 'python', code })}`
+    const hash = encodeShare({ lang: 'python', code })
+    const url = `${window.location.origin}/playground#share=${hash}`
     navigator.clipboard?.writeText(url)
-    window.history.replaceState(null, '', `#share=${encodeShare({ lang: 'python', code })}`)
+    window.history.replaceState(null, '', `#share=${hash}`)
     setShared(true)
     setTimeout(() => setShared(false), 1800)
   }
@@ -55,6 +116,24 @@ export function Playground() {
 
   return (
     <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-xs font-medium text-muted-foreground">Templates:</span>
+        {TEMPLATES.map((t) => (
+          <button
+            key={t.label}
+            type="button"
+            onClick={() => {
+              setCode(t.code)
+              setStdin(t.stdin)
+              setOut(null)
+            }}
+            className="rounded-full border border-border bg-card px-3 py-1 text-xs font-medium transition hover:border-python hover:text-python"
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
         <div className="overflow-hidden rounded-xl border border-border bg-code text-code-foreground shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-1.5">

@@ -28,6 +28,7 @@ const VIZ_LINKS = [
   ['Binary search', 'binary-search'],
   ['Two pointers', 'two-pointers'],
   ['Sliding window', 'sliding-window'],
+  ['Prefix sums', 'prefix-sums'],
   ['Recursion', 'recursion'],
   ['Linked list', 'linked-list'],
   ['Stacks & queues', 'stacks-queues'],
@@ -76,7 +77,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
               </span>
               <div>
                 <h2 className="font-semibold">Interactive Visualizers</h2>
-                <p className="text-sm text-muted-foreground">Step through 13 core algorithms, structures, and live benchmarks.</p>
+                <p className="text-sm text-muted-foreground">Step through 14 core algorithms, structures, and live benchmarks.</p>
               </div>
             </div>
             <Link

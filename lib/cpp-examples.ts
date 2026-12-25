@@ -429,4 +429,34 @@ int main() {
     return 0;
 }
 `,
+  'bit-manipulation': `#include <bit>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> nums = {4, 1, 2, 1, 2};
+    int single = 0;
+    for (int x : nums) single ^= x;
+    cout << "Single number: " << single << "\\n";
+    cout << "popcount(29): " << popcount(29u) << "\\n";
+    cout << "16 power of 2? " << has_single_bit(16u) << "\\n";
+    return 0;
+}
+`,
+  'prefix-sums': `#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> nums = {3, 1, 4, 2, 5, 2};
+    vector<int> prefix(nums.size() + 1, 0);
+    for (size_t i = 0; i < nums.size(); i++) {
+        prefix[i + 1] = prefix[i] + nums[i];
+    }
+    int L = 1, R = 4;
+    cout << "sum(" << L << ".." << R << ") = " << (prefix[R + 1] - prefix[L]) << "\\n";
+    return 0;
+}
+`,
 }

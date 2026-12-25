@@ -5,6 +5,7 @@ import { DijkstraVisualizer } from './dijkstra-visualizer'
 import { DpVisualizer } from './dp-visualizer'
 import { HeapVisualizer } from './heap-visualizer'
 import { LinkedListVisualizer } from './linked-list-visualizer'
+import { PrefixSumVisualizer } from './prefix-sum-visualizer'
 import { RecursionVisualizer } from './recursion-visualizer'
 import { SlidingWindowVisualizer } from './sliding-window-visualizer'
 import { SortingVisualizer } from './sorting-visualizer'
@@ -23,6 +24,7 @@ export function DsaVisualizer({ slug }: { slug: string }) {
   if (slug === 'stacks-and-queues') return <StackQueueVisualizer />
   if (slug === 'two-pointers') return <TwoPointersVisualizer />
   if (slug === 'sliding-window') return <SlidingWindowVisualizer />
+  if (slug === 'prefix-sums') return <PrefixSumVisualizer />
   if (slug === 'trees-and-traversals' || slug === 'binary-search-trees') return <TreeVisualizer />
   if (slug === 'heaps-and-priority-queues') return <HeapVisualizer />
   if (slug === 'dynamic-programming') return <DpVisualizer />
